@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "generatedWith": "image-2",
+  "generatedAt": "2026-07-17",
+  "shared": {
+    "brandReference": "../references/taptap-maker/brand-site.png",
+    "logoSource": "../references/taptap-maker/taptap-logo.png",
+    "mascotReference": "../references/taptap-maker/tarara-reference.png"
+  },
+  "themes": [
+    {
+      "id": "taptap-maker-paper",
+      "concept": "../docs/reference/taptap-maker/paper-prototype-concept.png",
+      "master": "taptap-maker-paper/source/background-master.png",
+      "runtime": "taptap-maker-paper/background.webp",
+      "preview": "taptap-maker-paper/preview.jpg",
+      "prompt": "taptap-maker-paper/source/generation-prompt.md",
+      "masterSize": [1586, 992],
+      "runtimeBytes": 162136
+    },
+    {
+      "id": "taptap-maker-pixel",
+      "concept": "../docs/reference/taptap-maker/pixel-launch-concept.png",
+      "master": "taptap-maker-pixel/source/background-master.png",
+      "runtime": "taptap-maker-pixel/background.webp",
+      "preview": "taptap-maker-pixel/preview.jpg",
+      "prompt": "taptap-maker-pixel/source/generation-prompt.md",
+      "masterSize": [1586, 992],
+      "runtimeBytes": 124642
+    }
+  ],
+  "codeRendered": [
+    "WorkBuddy navigation and native controls",
+    "TapTap Maker brand lockup",
+    "Light and dark semantic color variables",
+    "focus, hover, selected, border, and panel states",
+    "responsive artwork masking and contrast overlays"
+  ]
+}

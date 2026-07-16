@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "taptap-maker-paper",
+  "name": "塔拉拉·纸上造梦",
+  "brandSubtitle": "TAPTAP MAKER",
+  "tagline": "把灵感画出来，再把它做成游戏",
+  "projectPrefix": "制造项目 · ",
+  "projectLabel": "TAPTAP MAKER / 选择项目",
+  "statusText": "LIGHT THEME",
+  "quote": "想得到，就能做到",
+  "image": "background.webp",
+  "preview": "preview.jpg",
+  "builtin": false,
+  "order": 210,
+  "presentation": {
+    "tone": "light",
+    "copyAlign": "left",
+    "copyWidth": 42,
+    "heroPosition": "center center",
+    "pagePosition": "center center",
+    "previewPosition": "center center"
+  },
+  "colors": {
+    "background": "#F7FAFB",
+    "panel": "rgba(255, 255, 255, 0.90)",
+    "panelAlt": "rgba(248, 252, 252, 0.94)",
+    "accent": "#00BFB5",
+    "accentAlt": "#554BBE",
+    "secondary": "#73CFC5",
+    "highlight": "#3F36A8",
+    "text": "#172238",
+    "muted": "#687486",
+    "line": "rgba(23, 34, 56, 0.12)"
+  }
+}

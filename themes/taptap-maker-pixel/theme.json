@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "taptap-maker-pixel",
+  "name": "塔拉拉·像素发布站",
+  "brandSubtitle": "TAPTAP MAKER",
+  "tagline": "构建、测试，然后把世界发布出去",
+  "projectPrefix": "制造项目 · ",
+  "projectLabel": "TAPTAP MAKER / 选择项目",
+  "statusText": "DARK THEME",
+  "quote": "BUILD / PLAYTEST / SHIP",
+  "image": "background.webp",
+  "preview": "preview.jpg",
+  "builtin": false,
+  "order": 220,
+  "presentation": {
+    "tone": "dark",
+    "copyAlign": "left",
+    "copyWidth": 42,
+    "heroPosition": "center center",
+    "pagePosition": "center center",
+    "previewPosition": "center center"
+  },
+  "colors": {
+    "background": "#071421",
+    "panel": "rgba(14, 36, 51, 0.90)",
+    "panelAlt": "rgba(10, 29, 43, 0.94)",
+    "accent": "#00D8CC",
+    "accentAlt": "#7467E8",
+    "secondary": "#48AFCB",
+    "highlight": "#A7D94C",
+    "text": "#F1F7FA",
+    "muted": "#A8BAC5",
+    "line": "rgba(0, 225, 211, 0.18)"
+  }
+}
