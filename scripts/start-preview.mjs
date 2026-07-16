@@ -54,7 +54,8 @@ async function main() {
     await removeRuntimeFiles(paths);
   }
 
-  const build = await buildPayload({ root });
+  const themeId = process.env.WORKBUDDY_SKIN_THEME || "taptap-maker-paper";
+  const build = await buildPayload({ root, themeId });
   const port = await findAvailablePort();
   const injectorScript = path.join(root, "scripts", "injector.mjs");
   const environment = createPreviewEnvironment({ configDir: paths.configDir, port });
@@ -92,6 +93,7 @@ async function main() {
     port,
     screenshot: paths.screenshot,
     startedAt: new Date().toISOString(),
+    themeId,
     workbuddyArgument: "--remote-debugging-address=127.0.0.1",
     workbuddyExecutable: WORKBUDDY_EXECUTABLE,
   };

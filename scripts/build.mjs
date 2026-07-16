@@ -17,7 +17,7 @@ function imageDataUri(bytes, imagePath) {
   return `data:${mime};base64,${bytes.toString("base64")}`;
 }
 
-export async function buildPayload({ root = defaultRoot, themeId = "pastel-birthday" } = {}) {
+export async function buildPayload({ root = defaultRoot, themeId = "taptap-maker-paper" } = {}) {
   const themeDir = path.join(root, "themes", themeId);
   const manifestPath = path.join(themeDir, "theme.json");
   const sourcePath = path.join(root, "src", "workbuddy-inject.js");
@@ -57,6 +57,8 @@ export async function buildPayload({ root = defaultRoot, themeId = "pastel-birth
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === currentFile) {
-  const result = await buildPayload();
+  const result = await buildPayload({
+    themeId: process.env.WORKBUDDY_SKIN_THEME || "taptap-maker-paper",
+  });
   console.log(JSON.stringify(result, null, 2));
 }

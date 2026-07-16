@@ -6,6 +6,23 @@
   const ROOT_CLASS = "workbuddy-dream-skin";
   const MARKER = "workbuddyDreamSkin";
   const VERSION = "0.2.0";
+  const THEME_VARIABLES = [
+    "--wb-skin-base",
+    "--wb-skin-accent",
+    "--wb-skin-accent-alt",
+    "--wb-skin-text",
+    "--wb-skin-muted",
+    "--wb-skin-line",
+    "--wb-skin-page",
+    "--wb-skin-panel",
+    "--wb-skin-panel-strong",
+    "--wb-skin-input",
+    "--wb-sidebar-bg",
+    "--wb-skin-overlay-start",
+    "--wb-skin-overlay-mid",
+    "--wb-skin-overlay-end",
+    "--wb-skin-selection-ink",
+  ];
 
   const previous = window[STATE_KEY];
   previous?.dispose?.();
@@ -39,6 +56,33 @@
     return "light";
   };
 
+  const applyThemeVariables = () => {
+    const colors = themeConfig.colors || {};
+    const tone = themeConfig.presentation?.tone === "dark" ? "dark" : "light";
+    const variables = {
+      "--wb-skin-base": colors.background || (tone === "dark" ? "#071421" : "#f7fafb"),
+      "--wb-skin-accent": colors.accent || "#00bfb5",
+      "--wb-skin-accent-alt": colors.accentAlt || "#554bbe",
+      "--wb-skin-text": colors.text || (tone === "dark" ? "#f1f7fa" : "#172238"),
+      "--wb-skin-muted": colors.muted || (tone === "dark" ? "#a8bac5" : "#687486"),
+      "--wb-skin-line": colors.line || "rgba(23, 34, 56, 0.12)",
+      "--wb-skin-page": colors.background || (tone === "dark" ? "#071421" : "#f7fafb"),
+      "--wb-skin-panel": colors.panel || (tone === "dark" ? "rgba(14, 36, 51, 0.90)" : "rgba(255, 255, 255, 0.90)"),
+      "--wb-skin-panel-strong": colors.panelAlt || (tone === "dark" ? "rgba(10, 29, 43, 0.94)" : "rgba(248, 252, 252, 0.94)"),
+      "--wb-skin-input": colors.panelAlt || (tone === "dark" ? "rgba(10, 29, 43, 0.94)" : "rgba(248, 252, 252, 0.94)"),
+      "--wb-sidebar-bg": colors.panel || (tone === "dark" ? "rgba(14, 36, 51, 0.90)" : "rgba(255, 255, 255, 0.90)"),
+      "--wb-skin-overlay-start": tone === "dark" ? "rgba(7, 20, 33, 0.50)" : "rgba(247, 250, 251, 0.52)",
+      "--wb-skin-overlay-mid": tone === "dark" ? "rgba(7, 20, 33, 0.18)" : "rgba(247, 250, 251, 0.16)",
+      "--wb-skin-overlay-end": "rgba(0, 0, 0, 0)",
+      "--wb-skin-selection-ink": tone === "dark" ? "#f1f7fa" : "#172238",
+    };
+    for (const [name, value] of Object.entries(variables)) {
+      root.style.setProperty(name, value);
+    }
+    root.dataset.workbuddySkinTone = tone;
+    return tone;
+  };
+
   const ensure = () => {
     if (disposed) return;
     let style = document.getElementById(STYLE_ID);
@@ -51,8 +95,8 @@
 
     root.classList.add(ROOT_CLASS);
     root.dataset[MARKER] = VERSION;
-    root.dataset.workbuddySkinTheme = themeConfig.id || "pastel-birthday";
-    root.dataset.workbuddySkinShell = detectShell();
+    root.dataset.workbuddySkinTheme = themeConfig.id || "taptap-maker-paper";
+    root.dataset.workbuddySkinShell = applyThemeVariables() || detectShell();
     root.style.setProperty("--workbuddy-skin-art", `url(${JSON.stringify(artUrl)})`);
     root.style.setProperty(
       "--wb-skin-art-position",
@@ -92,8 +136,10 @@
     delete root.dataset[MARKER];
     delete root.dataset.workbuddySkinTheme;
     delete root.dataset.workbuddySkinShell;
+    delete root.dataset.workbuddySkinTone;
     root.style.removeProperty("--workbuddy-skin-art");
     root.style.removeProperty("--wb-skin-art-position");
+    for (const name of THEME_VARIABLES) root.style.removeProperty(name);
     URL.revokeObjectURL(artUrl);
     if (window[STATE_KEY]?.dispose === dispose) delete window[STATE_KEY];
   };
@@ -101,7 +147,7 @@
   window[STATE_KEY] = {
     dispose,
     ensure,
-    themeId: themeConfig.id || "pastel-birthday",
+    themeId: themeConfig.id || "taptap-maker-paper",
     version: VERSION,
   };
   ensure();

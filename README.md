@@ -2,10 +2,10 @@
 
 这是一个不修改 WorkBuddy 安装包的 macOS 换肤样品。它复用
 [Codex Dream Skin Forge](https://github.com/tree0519/Codex-Dream-Skin-Forge)
-中的 `pastel-birthday` 主题，通过 WorkBuddy 自带的 CDP 调试开关，把主题
+的主题包机制，通过 WorkBuddy 自带的 CDP 调试开关，把 TapTap Maker 主题
 注入一个完全隔离的预览实例。
 
-![晴糖派对主题预览](themes/pastel-birthday/preview.jpg)
+![TapTap Maker 纸上造梦主题预览](themes/taptap-maker-paper/preview.jpg)
 
 ## 安全边界
 
@@ -36,7 +36,7 @@ npm run preview:stop
 
 ## 修改主题
 
-主题包位于 `themes/pastel-birthday/`：
+当前默认主题包位于 `themes/taptap-maker-paper/`：
 
 ```text
 background.webp
