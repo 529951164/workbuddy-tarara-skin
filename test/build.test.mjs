@@ -18,8 +18,9 @@ test("builds a self-contained WorkBuddy renderer payload", async () => {
   assert.match(payload, /data:image\/png;base64,/);
   assert.match(payload, /workbuddy-dream-skin-style/);
   assert.match(payload, /workbuddy-maker-brand/);
+  assert.match(payload, /workbuddy-skin-avatar/);
   assert.match(payload, /taptap-maker-paper/);
-  assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|ART|THEME)__\*\//);
+  assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|ART|LOGO|AVATAR|THEME)__\*\//);
 });
 test("keeps the TapTap Maker paper preview and manifest available for modification", async () => {
   const manifest = JSON.parse(await fs.readFile(

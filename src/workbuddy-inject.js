@@ -1,4 +1,4 @@
-((cssText, artDataUrl, logoDataUrl, themeConfig) => {
+((cssText, artDataUrl, logoDataUrl, avatarDataUrl, themeConfig) => {
   "use strict";
 
   const STATE_KEY = "__WORKBUDDY_DREAM_SKIN_STATE__";
@@ -46,6 +46,7 @@
 
   const artUrl = URL.createObjectURL(binaryFromDataUrl(artDataUrl));
   const logoUrl = logoDataUrl ? URL.createObjectURL(binaryFromDataUrl(logoDataUrl)) : "";
+  const avatarUrl = avatarDataUrl ? URL.createObjectURL(binaryFromDataUrl(avatarDataUrl)) : "";
   const originalContent = new Map();
   let scheduled = null;
   let disposed = false;
@@ -150,6 +151,9 @@
     root.dataset.workbuddySkinTheme = themeConfig.id || "taptap-maker-paper";
     root.dataset.workbuddySkinShell = applyThemeVariables() || detectShell();
     root.style.setProperty("--workbuddy-skin-art", `url(${JSON.stringify(artUrl)})`);
+    if (avatarUrl) {
+      root.style.setProperty("--workbuddy-skin-avatar", `url(${JSON.stringify(avatarUrl)})`);
+    }
     root.style.setProperty(
       "--wb-skin-art-position",
       themeConfig.presentation?.pagePosition || "69% center",
@@ -200,10 +204,12 @@
     delete root.dataset.workbuddySkinShell;
     delete root.dataset.workbuddySkinTone;
     root.style.removeProperty("--workbuddy-skin-art");
+    root.style.removeProperty("--workbuddy-skin-avatar");
     root.style.removeProperty("--wb-skin-art-position");
     for (const name of THEME_VARIABLES) root.style.removeProperty(name);
     URL.revokeObjectURL(artUrl);
     if (logoUrl) URL.revokeObjectURL(logoUrl);
+    if (avatarUrl) URL.revokeObjectURL(avatarUrl);
     if (window[STATE_KEY]?.dispose === dispose) delete window[STATE_KEY];
   };
 
@@ -224,5 +230,6 @@
   /*__WORKBUDDY_CSS__*/ "",
   /*__WORKBUDDY_ART__*/ "",
   /*__WORKBUDDY_LOGO__*/ "",
+  /*__WORKBUDDY_AVATAR__*/ "",
   /*__WORKBUDDY_THEME__*/ {},
 );
