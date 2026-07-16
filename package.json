@@ -1,0 +1,19 @@
+{
+  "name": "workbuddy-dream-skin-preview",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "An isolated WorkBuddy CDP skin preview using a Codex Dream Skin Forge theme.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "preview:start": "node scripts/start-preview.mjs",
+    "preview:status": "node scripts/status-preview.mjs",
+    "preview:stop": "node scripts/stop-preview.mjs",
+    "verify": "npm run build && npm test && node scripts/injector.mjs --check-payload"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

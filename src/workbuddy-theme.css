@@ -1,0 +1,139 @@
+:root.workbuddy-dream-skin {
+  --wb-skin-art-position: 69% center;
+  --wb-skin-accent: #d87da8;
+  --wb-skin-accent-alt: #75b6de;
+  --wb-skin-text: #423543;
+  --wb-skin-muted: #796a7a;
+  --wb-skin-line: rgba(111, 74, 103, 0.14);
+  --wb-skin-page: rgba(255, 250, 251, 0.76);
+  --wb-skin-panel: rgba(255, 253, 254, 0.84);
+  --wb-skin-panel-strong: rgba(255, 250, 252, 0.94);
+  --wb-skin-input: rgba(255, 255, 255, 0.88);
+
+  --cb-panel-bg-primary: var(--wb-skin-page) !important;
+  --cb-panel-bg-secondary: var(--wb-skin-panel) !important;
+  --cb-bg-color-container: var(--wb-skin-panel-strong) !important;
+  --cb-text-primary: var(--wb-skin-text) !important;
+  --cb-text-secondary: var(--wb-skin-muted) !important;
+  --cb-panel-border-color: var(--wb-skin-line) !important;
+  --cb-brand-color: var(--wb-skin-accent) !important;
+  --wb-sidebar-bg: rgba(251, 245, 248, 0.82) !important;
+  --vscode-editor-background: var(--wb-skin-page) !important;
+  --vscode-sideBar-background: rgba(251, 245, 248, 0.86) !important;
+  --vscode-input-background: var(--wb-skin-input) !important;
+  --vscode-editor-foreground: var(--wb-skin-text) !important;
+  --vscode-foreground: var(--wb-skin-text) !important;
+  --vscode-focusBorder: var(--wb-skin-accent) !important;
+  color-scheme: light;
+}
+
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] {
+  --wb-skin-text: #f8edf5;
+  --wb-skin-muted: #d7bfd0;
+  --wb-skin-line: rgba(255, 220, 242, 0.16);
+  --wb-skin-page: rgba(37, 26, 37, 0.78);
+  --wb-skin-panel: rgba(48, 33, 47, 0.84);
+  --wb-skin-panel-strong: rgba(55, 38, 53, 0.94);
+  --wb-skin-input: rgba(68, 46, 65, 0.9);
+  --wb-sidebar-bg: rgba(43, 29, 42, 0.88) !important;
+  --vscode-sideBar-background: rgba(43, 29, 42, 0.88) !important;
+  color-scheme: dark;
+}
+
+:root.workbuddy-dream-skin body,
+:root.workbuddy-dream-skin #root {
+  background-color: #fbf5f8 !important;
+}
+
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] body,
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] #root {
+  background-color: #241a24 !important;
+}
+
+:root.workbuddy-dream-skin .teams-container {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+:root.workbuddy-dream-skin .teams-container::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, rgba(255, 250, 252, 0.96) 0%, rgba(255, 250, 252, 0.76) 34%, rgba(255, 250, 252, 0.16) 66%),
+    var(--workbuddy-skin-art);
+  background-position: center, var(--wb-skin-art-position);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] .teams-container::before {
+  background-image:
+    linear-gradient(90deg, rgba(31, 22, 31, 0.96) 0%, rgba(31, 22, 31, 0.78) 38%, rgba(31, 22, 31, 0.3) 72%),
+    var(--workbuddy-skin-art);
+  filter: saturate(0.78) brightness(0.58);
+}
+
+:root.workbuddy-dream-skin .teams-container > *,
+:root.workbuddy-dream-skin .teams-content-wrapper,
+:root.workbuddy-dream-skin .teams-main-content,
+:root.workbuddy-dream-skin [data-view-id="main-content"],
+:root.workbuddy-dream-skin .main-content,
+:root.workbuddy-dream-skin .main-content--welcome {
+  background: transparent !important;
+}
+
+:root.workbuddy-dream-skin .teams-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root.workbuddy-dream-skin [data-view-id="sidebar"],
+:root.workbuddy-dream-skin .conversation-sidebar,
+:root.workbuddy-dream-skin [data-view-id="detail-panel"] {
+  background: var(--wb-sidebar-bg) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
+}
+
+:root.workbuddy-dream-skin [data-view-id="main-content"] > div,
+:root.workbuddy-dream-skin .teams-main-content > div {
+  border-color: var(--wb-skin-line) !important;
+}
+
+:root.workbuddy-dream-skin textarea,
+:root.workbuddy-dream-skin input,
+:root.workbuddy-dream-skin [contenteditable="true"] {
+  caret-color: var(--wb-skin-accent);
+}
+
+:root.workbuddy-dream-skin button:focus-visible,
+:root.workbuddy-dream-skin a:focus-visible,
+:root.workbuddy-dream-skin input:focus-visible,
+:root.workbuddy-dream-skin textarea:focus-visible {
+  outline-color: var(--wb-skin-accent) !important;
+}
+
+:root.workbuddy-dream-skin ::selection {
+  color: #352433;
+  background: color-mix(in srgb, var(--wb-skin-accent-alt) 48%, white);
+}
+
+@media (max-width: 900px) {
+  :root.workbuddy-dream-skin .teams-container::before {
+    background-position: center, 73% center;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root.workbuddy-dream-skin [data-view-id="sidebar"],
+  :root.workbuddy-dream-skin .conversation-sidebar,
+  :root.workbuddy-dream-skin [data-view-id="detail-panel"] {
+    background: var(--wb-skin-panel-strong) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
