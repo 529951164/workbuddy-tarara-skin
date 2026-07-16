@@ -96,6 +96,7 @@ export async function injectOnce({
         if (screenshot) await captureScreenshot(session, screenshot);
         return {
           targetId: target.id,
+          mode: verification.mode,
           themeId: verification.themeId,
           version: verification.marker,
           shell: verification.shell,
@@ -183,7 +184,7 @@ async function watch(options) {
 
 async function checkPayload(payloadPath) {
   const payload = await fs.readFile(payloadPath, "utf8");
-  if (/\/\*__WORKBUDDY_(CSS|ART|THEME)__\*\//.test(payload)) {
+  if (/\/\*__WORKBUDDY_(CSS|THEME_BUNDLE)__\*\//.test(payload)) {
     throw new Error("Payload still contains build placeholders");
   }
   if (!payload.includes("workbuddy-dream-skin-style") || !payload.includes("data:image/webp;base64,")) {

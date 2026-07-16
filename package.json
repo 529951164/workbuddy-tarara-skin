@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "preview:start": "node scripts/start-preview.mjs",
+    "preview:start": "node scripts/start-preview.mjs --theme auto",
     "preview:light": "node scripts/start-preview.mjs --theme taptap-maker-paper",
     "preview:dark": "node scripts/start-preview.mjs --theme taptap-maker-pixel",
     "preview:status": "node scripts/status-preview.mjs",

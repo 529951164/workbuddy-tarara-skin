@@ -10,6 +10,7 @@ const SUPPORTED_IMAGES = new Map([
   [".jpg", "image/jpeg"],
   [".jpeg", "image/jpeg"],
 ]);
+const THEME_IDS = ["taptap-maker-paper", "taptap-maker-pixel"];
 
 function imageDataUri(bytes, imagePath) {
   const mime = SUPPORTED_IMAGES.get(path.extname(imagePath).toLowerCase());
@@ -17,11 +18,9 @@ function imageDataUri(bytes, imagePath) {
   return `data:${mime};base64,${bytes.toString("base64")}`;
 }
 
-export async function buildPayload({ root = defaultRoot, themeId = "taptap-maker-paper" } = {}) {
+async function readThemeBundleEntry(root, themeId) {
   const themeDir = path.join(root, "themes", themeId);
   const manifestPath = path.join(themeDir, "theme.json");
-  const sourcePath = path.join(root, "src", "workbuddy-inject.js");
-  const cssPath = path.join(root, "src", "workbuddy-theme.css");
   const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
   if (manifest.schemaVersion !== 1 || manifest.id !== themeId) {
     throw new Error(`Invalid theme manifest identity: ${manifestPath}`);
@@ -34,28 +33,42 @@ export async function buildPayload({ root = defaultRoot, themeId = "taptap-maker
   const logoPath = manifest.logo ? path.join(themeDir, manifest.logo) : null;
   const avatarPath = manifest.avatar ? path.join(themeDir, manifest.avatar) : null;
   const previewPath = path.join(themeDir, manifest.preview);
-  const [source, css, image, logo, avatar] = await Promise.all([
-    fs.readFile(sourcePath, "utf8"),
-    fs.readFile(cssPath, "utf8"),
+  const [image, logo, avatar] = await Promise.all([
     fs.readFile(imagePath),
     logoPath ? fs.readFile(logoPath) : null,
     avatarPath ? fs.readFile(avatarPath) : null,
     fs.access(previewPath),
   ]);
+  return {
+    ...manifest,
+    artDataUrl: imageDataUri(image, imagePath),
+    logoDataUrl: logo && logoPath ? imageDataUri(logo, logoPath) : "",
+    avatarDataUrl: avatar && avatarPath ? imageDataUri(avatar, avatarPath) : "",
+  };
+}
+
+export async function buildPayload({ root = defaultRoot, themeId = "auto" } = {}) {
+  const sourcePath = path.join(root, "src", "workbuddy-inject.js");
+  const cssPath = path.join(root, "src", "workbuddy-theme.css");
+  const requestedThemeIds = themeId === "auto" ? THEME_IDS : [themeId];
+  if (!requestedThemeIds.every((id) => THEME_IDS.includes(id))) {
+    throw new Error(`Unsupported theme id: ${themeId}`);
+  }
+  const [source, css, themeEntries] = await Promise.all([
+    fs.readFile(sourcePath, "utf8"),
+    fs.readFile(cssPath, "utf8"),
+    Promise.all(requestedThemeIds.map((id) => readThemeBundleEntry(root, id))),
+  ]);
+  const themeBundle = {
+    mode: themeId === "auto" ? "auto" : "forced",
+    requestedThemeId: themeId,
+    themes: Object.fromEntries(themeEntries.map((entry) => [entry.id, entry])),
+  };
   const output = source
     .replace('/*__WORKBUDDY_CSS__*/ ""', JSON.stringify(css))
-    .replace('/*__WORKBUDDY_ART__*/ ""', JSON.stringify(imageDataUri(image, imagePath)))
-    .replace(
-      '/*__WORKBUDDY_LOGO__*/ ""',
-      JSON.stringify(logo && logoPath ? imageDataUri(logo, logoPath) : ""),
-    )
-    .replace(
-      '/*__WORKBUDDY_AVATAR__*/ ""',
-      JSON.stringify(avatar && avatarPath ? imageDataUri(avatar, avatarPath) : ""),
-    )
-    .replace('/*__WORKBUDDY_THEME__*/ {}', JSON.stringify(manifest));
+    .replace('/*__WORKBUDDY_THEME_BUNDLE__*/ {}', JSON.stringify(themeBundle));
 
-  if (/\/\*__WORKBUDDY_(CSS|ART|LOGO|AVATAR|THEME)__\*\//.test(output)) {
+  if (/\/\*__WORKBUDDY_(CSS|THEME_BUNDLE)__\*\//.test(output)) {
     throw new Error("Renderer payload contains unresolved placeholders");
   }
 
@@ -70,7 +83,7 @@ export async function buildPayload({ root = defaultRoot, themeId = "taptap-maker
 
 if (process.argv[1] && path.resolve(process.argv[1]) === currentFile) {
   const result = await buildPayload({
-    themeId: process.env.WORKBUDDY_SKIN_THEME || "taptap-maker-paper",
+    themeId: process.env.WORKBUDDY_SKIN_THEME || "auto",
   });
   console.log(JSON.stringify(result, null, 2));
 }

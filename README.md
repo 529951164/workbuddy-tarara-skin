@@ -20,15 +20,16 @@
 需要 macOS、`/Applications/WorkBuddy.app` 和 Node.js 22 或更高版本。
 
 ```bash
+npm run preview:start
 npm run preview:light
 npm run preview:dark
 npm run preview:status
 npm run preview:stop
 ```
 
-`preview:light` 和 `preview:dark` 会在同一个隔离实例中安全切换纸上造梦浅色主题
-与像素发布站深色主题。`preview:start` 仍等同于启动默认浅色主题。预览命令会构建
-载荷、启动名为 `WorkBuddy Skin Preview` 的隔离实例，
+`preview:start` 默认跟随 WorkBuddy “设置 > 外观”的浅色/深色选择，切换时不重启隔离实例。
+`preview:light` 和 `preview:dark` 是强制模式，用于分别检查纸上造梦和像素发布站主题；
+预览命令会构建载荷、启动名为 `WorkBuddy Skin Preview` 的隔离实例，
 等待真实 WorkBuddy 页面完成注入，并把验证截图写入：
 
 ```text

@@ -22,7 +22,7 @@ const currentFile = fileURLToPath(import.meta.url);
 const root = path.resolve(path.dirname(currentFile), "..");
 
 export function parseThemeId(argv = process.argv.slice(2), environment = process.env) {
-  let themeId = environment.WORKBUDDY_SKIN_THEME || "taptap-maker-paper";
+  let themeId = environment.WORKBUDDY_SKIN_THEME || "auto";
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
     if (argument === "--theme") {
@@ -34,7 +34,7 @@ export function parseThemeId(argv = process.argv.slice(2), environment = process
       throw new Error(`Unknown preview option: ${argument}`);
     }
   }
-  if (!themeId || !/^[a-z0-9][a-z0-9-]*$/.test(themeId)) {
+  if (!themeId || !["auto", "taptap-maker-paper", "taptap-maker-pixel"].includes(themeId)) {
     throw new Error(`Invalid theme id: ${themeId || "(missing)"}`);
   }
   return themeId;
@@ -78,6 +78,7 @@ async function main() {
       alreadyRunning: true,
       port: existing.state.port,
       screenshot: existing.state.screenshot,
+      mode: existing.state.themeMode || existing.state.themeId,
       themeId,
     }, null, 2));
     return;
@@ -125,6 +126,7 @@ async function main() {
     port,
     screenshot: paths.screenshot,
     startedAt: new Date().toISOString(),
+    themeMode: themeId,
     themeId,
     workbuddyArgument: "--remote-debugging-address=127.0.0.1",
     workbuddyExecutable: WORKBUDDY_EXECUTABLE,

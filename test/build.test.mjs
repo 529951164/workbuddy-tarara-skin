@@ -9,8 +9,8 @@ import { parseThemeId } from "../scripts/start-preview.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("builds self-contained WorkBuddy payloads for both TapTap Maker themes", async () => {
-  for (const themeId of ["taptap-maker-paper", "taptap-maker-pixel"]) {
+test("builds self-contained WorkBuddy payloads for auto and forced modes", async () => {
+  for (const themeId of ["auto", "taptap-maker-paper", "taptap-maker-pixel"]) {
     const result = await buildPayload({ root, themeId });
     const payload = await fs.readFile(result.outputPath, "utf8");
 
@@ -21,8 +21,15 @@ test("builds self-contained WorkBuddy payloads for both TapTap Maker themes", as
     assert.match(payload, /workbuddy-dream-skin-style/);
     assert.match(payload, /workbuddy-maker-brand/);
     assert.match(payload, /workbuddy-skin-avatar/);
-    assert.match(payload, new RegExp(themeId));
-    assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|ART|LOGO|AVATAR|THEME)__\*\//);
+    assert.match(payload, new RegExp(`"requestedThemeId":"${themeId}"`));
+    assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|THEME_BUNDLE)__\*\//);
+    if (themeId === "auto") {
+      assert.match(payload, /"mode":"auto"/);
+      assert.match(payload, /"themes":\{"taptap-maker-paper"/);
+      assert.match(payload, /"id":"taptap-maker-pixel"/);
+    } else {
+      assert.match(payload, /"mode":"forced"/);
+    }
   }
 });
 
@@ -46,8 +53,10 @@ test("keeps both TapTap Maker manifests and their editable assets available", as
 });
 
 test("selects preview themes from CLI arguments without allowing path traversal", () => {
-  assert.equal(parseThemeId([], {}), "taptap-maker-paper");
+  assert.equal(parseThemeId([], {}), "auto");
+  assert.equal(parseThemeId(["--theme", "auto"], {}), "auto");
   assert.equal(parseThemeId(["--theme", "taptap-maker-pixel"], {}), "taptap-maker-pixel");
   assert.equal(parseThemeId(["--theme=taptap-maker-paper"], {}), "taptap-maker-paper");
   assert.throws(() => parseThemeId(["--theme", "../outside"], {}), /Invalid theme id/);
+  assert.throws(() => parseThemeId(["--theme", "night"], {}), /Invalid theme id/);
 });

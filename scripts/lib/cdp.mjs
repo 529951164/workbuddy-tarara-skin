@@ -148,6 +148,7 @@ export async function verifyCompatibleDom(session) {
 export async function verifyInjected(session) {
   return await evaluate(session, `({
     marker: document.documentElement.dataset.workbuddyDreamSkin || null,
+    mode: document.documentElement.dataset.workbuddySkinMode || null,
     themeId: document.documentElement.dataset.workbuddySkinTheme || null,
     shell: document.documentElement.dataset.workbuddySkinShell || null,
     stylePresent: Boolean(document.getElementById("workbuddy-dream-skin-style"))
