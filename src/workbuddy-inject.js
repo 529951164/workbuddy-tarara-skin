@@ -1,8 +1,9 @@
-((cssText, artDataUrl, themeConfig) => {
+((cssText, artDataUrl, logoDataUrl, themeConfig) => {
   "use strict";
 
   const STATE_KEY = "__WORKBUDDY_DREAM_SKIN_STATE__";
   const STYLE_ID = "workbuddy-dream-skin-style";
+  const BRAND_ID = "workbuddy-maker-brand";
   const ROOT_CLASS = "workbuddy-dream-skin";
   const MARKER = "workbuddyDreamSkin";
   const VERSION = "0.2.0";
@@ -44,6 +45,8 @@
   };
 
   const artUrl = URL.createObjectURL(binaryFromDataUrl(artDataUrl));
+  const logoUrl = logoDataUrl ? URL.createObjectURL(binaryFromDataUrl(logoDataUrl)) : "";
+  const originalContent = new Map();
   let scheduled = null;
   let disposed = false;
 
@@ -83,6 +86,55 @@
     return tone;
   };
 
+  const setBrandedContent = (element, html, ariaLabel) => {
+    if (!element) return;
+    if (!originalContent.has(element)) {
+      originalContent.set(element, {
+        ariaLabel: element.getAttribute("aria-label"),
+        html: element.innerHTML,
+      });
+    }
+    if (element.innerHTML !== html) element.innerHTML = html;
+    if (ariaLabel) element.setAttribute("aria-label", ariaLabel);
+    element.dataset.workbuddyMakerContent = "true";
+  };
+
+  const ensureBrand = () => {
+    const logoRow = document.querySelector(".conversation-list-logo-row");
+    if (logoRow && !document.getElementById(BRAND_ID)) {
+      const brand = document.createElement("div");
+      brand.id = BRAND_ID;
+      brand.setAttribute("aria-label", "TapTap 制造, TapTap Maker");
+      if (logoUrl) {
+        const image = document.createElement("img");
+        image.src = logoUrl;
+        image.alt = "TapTap 制造";
+        brand.appendChild(image);
+      } else {
+        const fallback = document.createElement("strong");
+        fallback.textContent = "TapTap 制造";
+        brand.appendChild(fallback);
+      }
+      const subtitle = document.createElement("span");
+      subtitle.textContent = "TAPTAP MAKER";
+      brand.appendChild(subtitle);
+      logoRow.appendChild(brand);
+    }
+
+    const home = document.querySelector(".wb-home-page");
+    if (!home) return;
+    setBrandedContent(
+      home.querySelector(".wb-home-header__title"),
+      '<span>欢迎回来，</span><strong class="workbuddy-maker-accent">创作者！</strong>',
+      "欢迎回来，创作者！",
+    );
+    setBrandedContent(
+      home.querySelector(".wb-home-header__subtitle"),
+      '和 <strong class="workbuddy-maker-cyan">Tarara</strong> 一起，把灵感变成好玩的游戏。',
+      "和 Tarara 一起，把灵感变成好玩的游戏。",
+    );
+  };
+
   const ensure = () => {
     if (disposed) return;
     let style = document.getElementById(STYLE_ID);
@@ -102,6 +154,7 @@
       "--wb-skin-art-position",
       themeConfig.presentation?.pagePosition || "69% center",
     );
+    ensureBrand();
   };
 
   const scheduleEnsure = () => {
@@ -132,6 +185,15 @@
     if (scheduled !== null) window.clearTimeout(scheduled);
     observer.disconnect();
     document.getElementById(STYLE_ID)?.remove();
+    document.getElementById(BRAND_ID)?.remove();
+    for (const [element, original] of originalContent) {
+      if (!element.isConnected) continue;
+      element.innerHTML = original.html;
+      if (original.ariaLabel === null) element.removeAttribute("aria-label");
+      else element.setAttribute("aria-label", original.ariaLabel);
+      delete element.dataset.workbuddyMakerContent;
+    }
+    originalContent.clear();
     root.classList.remove(ROOT_CLASS);
     delete root.dataset[MARKER];
     delete root.dataset.workbuddySkinTheme;
@@ -141,6 +203,7 @@
     root.style.removeProperty("--wb-skin-art-position");
     for (const name of THEME_VARIABLES) root.style.removeProperty(name);
     URL.revokeObjectURL(artUrl);
+    if (logoUrl) URL.revokeObjectURL(logoUrl);
     if (window[STATE_KEY]?.dispose === dispose) delete window[STATE_KEY];
   };
 
@@ -157,4 +220,9 @@
     themeId: window[STATE_KEY].themeId,
     version: VERSION,
   };
-})(/*__WORKBUDDY_CSS__*/ "", /*__WORKBUDDY_ART__*/ "", /*__WORKBUDDY_THEME__*/ {});
+})(
+  /*__WORKBUDDY_CSS__*/ "",
+  /*__WORKBUDDY_ART__*/ "",
+  /*__WORKBUDDY_LOGO__*/ "",
+  /*__WORKBUDDY_THEME__*/ {},
+);

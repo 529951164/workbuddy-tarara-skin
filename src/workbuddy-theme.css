@@ -88,6 +88,152 @@
   backdrop-filter: blur(18px) saturate(1.08);
 }
 
+:root.workbuddy-dream-skin .conversation-list-logo-row {
+  display: flex;
+  min-height: 94px;
+  align-items: flex-start;
+  padding: 8px 14px 4px;
+}
+
+:root.workbuddy-dream-skin .conversation-list-logo {
+  display: none !important;
+}
+
+#workbuddy-maker-brand {
+  display: flex;
+  width: 176px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  color: var(--wb-skin-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+#workbuddy-maker-brand img {
+  display: block;
+  width: 168px;
+  height: 42px;
+  object-fit: contain;
+  object-position: left center;
+  mix-blend-mode: multiply;
+}
+
+#workbuddy-maker-brand strong {
+  color: var(--wb-skin-accent);
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+#workbuddy-maker-brand span {
+  padding-left: 5px;
+  color: var(--wb-skin-accent-alt);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+}
+
+:root.workbuddy-dream-skin .conversation-list-tab-button.active {
+  color: var(--wb-skin-accent) !important;
+  background: color-mix(in srgb, var(--wb-skin-accent) 10%, white) !important;
+  border: 1px solid color-mix(in srgb, var(--wb-skin-accent) 32%, transparent) !important;
+  box-shadow: inset 3px 0 0 var(--wb-skin-accent);
+}
+
+:root.workbuddy-dream-skin .wb-home-header__title {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--wb-skin-text) !important;
+  font-size: 38px !important;
+  line-height: 1.2 !important;
+}
+
+:root.workbuddy-dream-skin .wb-home-header__title .workbuddy-maker-accent {
+  color: var(--wb-skin-accent-alt);
+}
+
+:root.workbuddy-dream-skin .wb-home-header__subtitle {
+  color: var(--wb-skin-muted) !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+}
+
+:root.workbuddy-dream-skin .workbuddy-maker-cyan {
+  color: var(--wb-skin-accent);
+  font-weight: 700;
+}
+
+:root.workbuddy-dream-skin .wb-scene-tabs {
+  display: inline-flex;
+  padding: 2px;
+  background: color-mix(in srgb, var(--wb-skin-panel) 92%, transparent) !important;
+  border: 1px solid var(--wb-skin-line);
+  border-radius: 9px;
+  box-shadow: 0 8px 20px rgba(23, 34, 56, 0.04);
+}
+
+:root.workbuddy-dream-skin .wb-scene-tabs__pill {
+  color: var(--wb-skin-text) !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+}
+
+:root.workbuddy-dream-skin .wb-scene-tabs__pill--active {
+  color: var(--wb-skin-accent) !important;
+  background: color-mix(in srgb, var(--wb-skin-accent) 9%, white) !important;
+  border-color: var(--wb-skin-accent) !important;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--wb-skin-accent) 14%, transparent);
+}
+
+:root.workbuddy-dream-skin .quick-actions__item {
+  color: var(--wb-skin-text) !important;
+  background: var(--wb-skin-panel-strong) !important;
+  border-color: var(--wb-skin-line) !important;
+}
+
+:root.workbuddy-dream-skin .quick-actions__item:hover {
+  color: var(--wb-skin-accent) !important;
+  border-color: var(--wb-skin-accent) !important;
+}
+
+:root.workbuddy-dream-skin .wb-home-composer__input-slot > section {
+  overflow: hidden;
+  background: var(--wb-skin-panel-strong) !important;
+  border: 1px solid color-mix(in srgb, var(--wb-skin-accent) 48%, var(--wb-skin-line)) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 14px 34px rgba(23, 34, 56, 0.08);
+}
+
+:root.workbuddy-dream-skin .wb-home-composer__input-slot [class*="_mainArea_"] {
+  background: transparent !important;
+}
+
+:root.workbuddy-dream-skin .wb-home-composer [role="button"][class*="_large_"] {
+  display: flex !important;
+  width: 92px !important;
+  height: 36px !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: white !important;
+  background: var(--wb-skin-accent) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--wb-skin-accent) 26%, transparent);
+}
+
+:root.workbuddy-dream-skin .wb-home-composer [role="button"][class*="_large_"]::before {
+  content: "生成";
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:root.workbuddy-dream-skin .wb-home-composer [role="button"][class*="_large_"] svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
 :root.workbuddy-dream-skin [data-view-id="main-content"] > div,
 :root.workbuddy-dream-skin .teams-main-content > div {
   border-color: var(--wb-skin-line) !important;

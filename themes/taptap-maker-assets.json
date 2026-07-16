@@ -13,6 +13,7 @@
       "concept": "../docs/reference/taptap-maker/paper-prototype-concept.png",
       "master": "taptap-maker-paper/source/background-master.png",
       "runtime": "taptap-maker-paper/background.webp",
+      "logo": "taptap-maker-paper/logo-lockup.png",
       "preview": "taptap-maker-paper/preview.jpg",
       "prompt": "taptap-maker-paper/source/generation-prompt.md",
       "masterSize": [1586, 992],

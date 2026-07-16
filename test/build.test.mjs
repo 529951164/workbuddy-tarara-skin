@@ -15,7 +15,9 @@ test("builds a self-contained WorkBuddy renderer payload", async () => {
   assert.equal(result.themeId, "taptap-maker-paper");
   assert.ok(result.bytes > 100_000);
   assert.match(payload, /data:image\/webp;base64,/);
+  assert.match(payload, /data:image\/png;base64,/);
   assert.match(payload, /workbuddy-dream-skin-style/);
+  assert.match(payload, /workbuddy-maker-brand/);
   assert.match(payload, /taptap-maker-paper/);
   assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|ART|THEME)__\*\//);
 });

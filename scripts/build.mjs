@@ -31,19 +31,25 @@ export async function buildPayload({ root = defaultRoot, themeId = "taptap-maker
   }
 
   const imagePath = path.join(themeDir, manifest.image);
+  const logoPath = manifest.logo ? path.join(themeDir, manifest.logo) : null;
   const previewPath = path.join(themeDir, manifest.preview);
-  const [source, css, image] = await Promise.all([
+  const [source, css, image, logo] = await Promise.all([
     fs.readFile(sourcePath, "utf8"),
     fs.readFile(cssPath, "utf8"),
     fs.readFile(imagePath),
+    logoPath ? fs.readFile(logoPath) : null,
     fs.access(previewPath),
   ]);
   const output = source
     .replace('/*__WORKBUDDY_CSS__*/ ""', JSON.stringify(css))
     .replace('/*__WORKBUDDY_ART__*/ ""', JSON.stringify(imageDataUri(image, imagePath)))
+    .replace(
+      '/*__WORKBUDDY_LOGO__*/ ""',
+      JSON.stringify(logo && logoPath ? imageDataUri(logo, logoPath) : ""),
+    )
     .replace('/*__WORKBUDDY_THEME__*/ {}', JSON.stringify(manifest));
 
-  if (/\/\*__WORKBUDDY_(CSS|ART|THEME)__\*\//.test(output)) {
+  if (/\/\*__WORKBUDDY_(CSS|ART|LOGO|THEME)__\*\//.test(output)) {
     throw new Error("Renderer payload contains unresolved placeholders");
   }
 
