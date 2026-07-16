@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { isWorkBuddyTarget, validateDebuggerUrl } from "../scripts/lib/cdp.mjs";
+import {
+  isWorkBuddyTarget,
+  validateDebuggerUrl,
+  waitForRendererPaint,
+} from "../scripts/lib/cdp.mjs";
 
 test("accepts only a loopback page debugger URL on the selected port", () => {
   const target = { webSocketDebuggerUrl: "ws://127.0.0.1:9347/devtools/page/renderer-1" };
@@ -36,4 +40,22 @@ test("matches the packaged WorkBuddy renderer and rejects unrelated pages", () =
     url: "https://example.com/WorkBuddy.app/Contents/Resources/app.asar/renderer/index.html",
     webSocketDebuggerUrl: "ws://127.0.0.1:9347/devtools/page/renderer-3",
   }), false);
+});
+
+test("waits for fonts, branded images, and two animation frames before screenshots", async () => {
+  const calls = [];
+  const session = {
+    async send(method, params) {
+      calls.push({ method, params });
+      return { result: { value: true } };
+    },
+  };
+
+  assert.equal(await waitForRendererPaint(session), true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].method, "Runtime.evaluate");
+  assert.equal(calls[0].params.awaitPromise, true);
+  assert.match(calls[0].params.expression, /document\.fonts/);
+  assert.match(calls[0].params.expression, /image\.decode/);
+  assert.match(calls[0].params.expression, /requestAnimationFrame\(\(\) => requestAnimationFrame/);
 });

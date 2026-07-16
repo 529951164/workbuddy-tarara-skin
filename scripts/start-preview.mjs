@@ -10,6 +10,7 @@ import {
   createPreviewEnvironment,
   findAvailablePort,
   getPreviewStatus,
+  isExpectedProcess,
   removeRuntimeFiles,
   runtimePaths,
   terminateExpectedProcess,
@@ -20,41 +21,72 @@ import {
 const currentFile = fileURLToPath(import.meta.url);
 const root = path.resolve(path.dirname(currentFile), "..");
 
+export function parseThemeId(argv = process.argv.slice(2), environment = process.env) {
+  let themeId = environment.WORKBUDDY_SKIN_THEME || "taptap-maker-paper";
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
+    if (argument === "--theme") {
+      themeId = argv[index + 1];
+      index += 1;
+    } else if (argument.startsWith("--theme=")) {
+      themeId = argument.slice("--theme=".length);
+    } else {
+      throw new Error(`Unknown preview option: ${argument}`);
+    }
+  }
+  if (!themeId || !/^[a-z0-9][a-z0-9-]*$/.test(themeId)) {
+    throw new Error(`Invalid theme id: ${themeId || "(missing)"}`);
+  }
+  return themeId;
+}
+
+async function waitForProcessExit(pid, expected, timeoutMs = 10000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (!(await isExpectedProcess(pid, expected))) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error(`Timed out stopping preview process ${pid}`);
+}
+
+async function stopRecordedPreview(state) {
+  const injectorIdentity = { kind: "injector", script: state.injectorScript };
+  const appIdentity = {
+    kind: "workbuddy",
+    executable: state.workbuddyExecutable,
+    requiredArgument: state.workbuddyArgument,
+  };
+  const [injectorStopped, appStopped] = await Promise.all([
+    terminateExpectedProcess(state.injectorPid, injectorIdentity, { group: true }),
+    terminateExpectedProcess(state.appPid, appIdentity, { group: true }),
+  ]);
+  await Promise.all([
+    injectorStopped ? waitForProcessExit(state.injectorPid, injectorIdentity) : Promise.resolve(),
+    appStopped ? waitForProcessExit(state.appPid, appIdentity) : Promise.resolve(),
+  ]);
+}
+
 async function main() {
   await fs.access(WORKBUDDY_EXECUTABLE);
+  const themeId = parseThemeId();
   const paths = runtimePaths(root);
   await fs.mkdir(paths.runtimeDir, { recursive: true });
 
   const existing = await getPreviewStatus(root);
-  if (existing.active) {
+  if (existing.active && existing.state.themeId === themeId) {
     console.log(JSON.stringify({
       alreadyRunning: true,
       port: existing.state.port,
       screenshot: existing.state.screenshot,
+      themeId,
     }, null, 2));
     return;
   }
   if (existing.state) {
-    await Promise.allSettled([
-      terminateExpectedProcess(
-        existing.state.injectorPid,
-        { kind: "injector", script: existing.state.injectorScript },
-        { group: true },
-      ),
-      terminateExpectedProcess(
-        existing.state.appPid,
-        {
-          kind: "workbuddy",
-          executable: existing.state.workbuddyExecutable,
-          requiredArgument: existing.state.workbuddyArgument,
-        },
-        { group: true },
-      ),
-    ]);
+    await stopRecordedPreview(existing.state);
     await removeRuntimeFiles(paths);
   }
 
-  const themeId = process.env.WORKBUDDY_SKIN_THEME || "taptap-maker-paper";
   const build = await buildPayload({ root, themeId });
   const port = await findAvailablePort();
   const injectorScript = path.join(root, "scripts", "injector.mjs");
@@ -108,6 +140,7 @@ async function main() {
       isolated: true,
       port,
       screenshot: paths.screenshot,
+      themeId,
     }, null, 2));
   } catch (error) {
     await Promise.allSettled([

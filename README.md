@@ -20,12 +20,15 @@
 需要 macOS、`/Applications/WorkBuddy.app` 和 Node.js 22 或更高版本。
 
 ```bash
-npm run preview:start
+npm run preview:light
+npm run preview:dark
 npm run preview:status
 npm run preview:stop
 ```
 
-`preview:start` 会构建载荷、启动名为 `WorkBuddy Skin Preview` 的隔离实例，
+`preview:light` 和 `preview:dark` 会在同一个隔离实例中安全切换纸上造梦浅色主题
+与像素发布站深色主题。`preview:start` 仍等同于启动默认浅色主题。预览命令会构建
+载荷、启动名为 `WorkBuddy Skin Preview` 的隔离实例，
 等待真实 WorkBuddy 页面完成注入，并把验证截图写入：
 
 ```text
@@ -36,16 +39,19 @@ npm run preview:stop
 
 ## 修改主题
 
-当前默认主题包位于 `themes/taptap-maker-paper/`：
+两个主题包分别位于 `themes/taptap-maker-paper/` 和
+`themes/taptap-maker-pixel/`：
 
 ```text
 background.webp
+logo-lockup.png
+avatar.png
 preview.jpg
 theme.json
 ```
 
 WorkBuddy 的专用布局和语义变量位于 `src/workbuddy-theme.css`，运行逻辑位于
-`src/workbuddy-inject.js`。修改后重新执行 `npm run preview:start`。
+`src/workbuddy-inject.js`。修改后重新执行对应的主题预览命令。
 
 ## 验证
 

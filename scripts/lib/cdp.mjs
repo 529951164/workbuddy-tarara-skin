@@ -154,8 +154,19 @@ export async function verifyInjected(session) {
   })`);
 }
 
+export async function waitForRendererPaint(session) {
+  return await evaluate(session, `(async () => {
+    if (document.fonts?.ready) await document.fonts.ready;
+    const images = Array.from(document.querySelectorAll("#workbuddy-maker-brand img"));
+    await Promise.all(images.map((image) => image.decode?.().catch(() => undefined)));
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return true;
+  })()`);
+}
+
 export async function captureScreenshot(session, outputPath) {
   await session.send("Page.enable");
+  await waitForRendererPaint(session);
   const result = await session.send("Page.captureScreenshot", {
     format: "png",
     fromSurface: true,

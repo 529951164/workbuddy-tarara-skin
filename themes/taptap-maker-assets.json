@@ -25,6 +25,8 @@
       "concept": "../docs/reference/taptap-maker/pixel-launch-concept.png",
       "master": "taptap-maker-pixel/source/background-master.png",
       "runtime": "taptap-maker-pixel/background.webp",
+      "logo": "taptap-maker-pixel/logo-lockup.png",
+      "avatar": "taptap-maker-pixel/avatar.png",
       "preview": "taptap-maker-pixel/preview.jpg",
       "prompt": "taptap-maker-pixel/source/generation-prompt.md",
       "masterSize": [1586, 992],

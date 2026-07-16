@@ -5,32 +5,49 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { buildPayload } from "../scripts/build.mjs";
+import { parseThemeId } from "../scripts/start-preview.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-test("builds a self-contained WorkBuddy renderer payload", async () => {
-  const result = await buildPayload({ root });
-  const payload = await fs.readFile(result.outputPath, "utf8");
+test("builds self-contained WorkBuddy payloads for both TapTap Maker themes", async () => {
+  for (const themeId of ["taptap-maker-paper", "taptap-maker-pixel"]) {
+    const result = await buildPayload({ root, themeId });
+    const payload = await fs.readFile(result.outputPath, "utf8");
 
-  assert.equal(result.themeId, "taptap-maker-paper");
-  assert.ok(result.bytes > 100_000);
-  assert.match(payload, /data:image\/webp;base64,/);
-  assert.match(payload, /data:image\/png;base64,/);
-  assert.match(payload, /workbuddy-dream-skin-style/);
-  assert.match(payload, /workbuddy-maker-brand/);
-  assert.match(payload, /workbuddy-skin-avatar/);
-  assert.match(payload, /taptap-maker-paper/);
-  assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|ART|LOGO|AVATAR|THEME)__\*\//);
+    assert.equal(result.themeId, themeId);
+    assert.ok(result.bytes > 100_000);
+    assert.match(payload, /data:image\/webp;base64,/);
+    assert.match(payload, /data:image\/png;base64,/);
+    assert.match(payload, /workbuddy-dream-skin-style/);
+    assert.match(payload, /workbuddy-maker-brand/);
+    assert.match(payload, /workbuddy-skin-avatar/);
+    assert.match(payload, new RegExp(themeId));
+    assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|ART|LOGO|AVATAR|THEME)__\*\//);
+  }
 });
-test("keeps the TapTap Maker paper preview and manifest available for modification", async () => {
-  const manifest = JSON.parse(await fs.readFile(
-    path.join(root, "themes", "taptap-maker-paper", "theme.json"),
-    "utf8",
-  ));
-  const preview = await fs.stat(path.join(root, "themes", "taptap-maker-paper", manifest.preview));
 
-  assert.equal(manifest.schemaVersion, 1);
-  assert.equal(manifest.id, "taptap-maker-paper");
-  assert.equal(manifest.image, "background.webp");
-  assert.ok(preview.size > 10_000);
+test("keeps both TapTap Maker manifests and their editable assets available", async () => {
+  for (const themeId of ["taptap-maker-paper", "taptap-maker-pixel"]) {
+    const themeDir = path.join(root, "themes", themeId);
+    const manifest = JSON.parse(await fs.readFile(path.join(themeDir, "theme.json"), "utf8"));
+    const [preview, logo, avatar] = await Promise.all([
+      fs.stat(path.join(themeDir, manifest.preview)),
+      fs.stat(path.join(themeDir, manifest.logo)),
+      fs.stat(path.join(themeDir, manifest.avatar)),
+    ]);
+
+    assert.equal(manifest.schemaVersion, 1);
+    assert.equal(manifest.id, themeId);
+    assert.equal(manifest.image, "background.webp");
+    assert.ok(preview.size > 10_000);
+    assert.ok(logo.size > 10_000);
+    assert.ok(avatar.size > 10_000);
+  }
+});
+
+test("selects preview themes from CLI arguments without allowing path traversal", () => {
+  assert.equal(parseThemeId([], {}), "taptap-maker-paper");
+  assert.equal(parseThemeId(["--theme", "taptap-maker-pixel"], {}), "taptap-maker-pixel");
+  assert.equal(parseThemeId(["--theme=taptap-maker-paper"], {}), "taptap-maker-paper");
+  assert.throws(() => parseThemeId(["--theme", "../outside"], {}), /Invalid theme id/);
 });

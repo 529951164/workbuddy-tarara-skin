@@ -14,6 +14,7 @@
   --wb-skin-overlay-mid: rgba(247, 250, 251, 0.16);
   --wb-skin-overlay-end: rgba(0, 0, 0, 0);
   --wb-skin-selection-ink: #172238;
+  --wb-skin-action-ink: #ffffff;
 
   --cb-panel-bg-primary: var(--wb-skin-page) !important;
   --cb-panel-bg-secondary: var(--wb-skin-panel) !important;
@@ -119,6 +120,11 @@
   mix-blend-mode: multiply;
 }
 
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] #workbuddy-maker-brand img {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.10));
+  mix-blend-mode: normal;
+}
+
 #workbuddy-maker-brand strong {
   color: var(--wb-skin-accent);
   font-size: 21px;
@@ -163,7 +169,7 @@
 
 :root.workbuddy-dream-skin .conversation-list-tab-button.active {
   color: var(--wb-skin-accent) !important;
-  background: color-mix(in srgb, var(--wb-skin-accent) 10%, white) !important;
+  background: color-mix(in srgb, var(--wb-skin-accent) 10%, var(--wb-skin-panel-strong)) !important;
   border: 1px solid color-mix(in srgb, var(--wb-skin-accent) 32%, transparent) !important;
   box-shadow: inset 3px 0 0 var(--wb-skin-accent);
 }
@@ -209,7 +215,7 @@
 
 :root.workbuddy-dream-skin .wb-scene-tabs__pill--active {
   color: var(--wb-skin-accent) !important;
-  background: color-mix(in srgb, var(--wb-skin-accent) 9%, white) !important;
+  background: color-mix(in srgb, var(--wb-skin-accent) 9%, var(--wb-skin-panel-strong)) !important;
   border-color: var(--wb-skin-accent) !important;
   box-shadow: 0 3px 10px color-mix(in srgb, var(--wb-skin-accent) 14%, transparent);
 }
@@ -244,7 +250,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: white !important;
+  color: var(--wb-skin-action-ink) !important;
   background: var(--wb-skin-accent) !important;
   border-radius: 8px !important;
   box-shadow: 0 8px 18px color-mix(in srgb, var(--wb-skin-accent) 26%, transparent);
@@ -252,7 +258,7 @@
 
 :root.workbuddy-dream-skin .wb-home-composer [role="button"][class*="_large_"]::before {
   content: "生成";
-  color: white;
+  color: var(--wb-skin-action-ink);
   font-size: 14px;
   font-weight: 700;
 }
@@ -282,7 +288,7 @@
 
 :root.workbuddy-dream-skin ::selection {
   color: var(--wb-skin-selection-ink);
-  background: color-mix(in srgb, var(--wb-skin-accent-alt) 48%, white);
+  background: color-mix(in srgb, var(--wb-skin-accent-alt) 48%, var(--wb-skin-panel-strong));
 }
 
 @media (max-width: 900px) {

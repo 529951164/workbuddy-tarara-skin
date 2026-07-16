@@ -23,6 +23,7 @@
     "--wb-skin-overlay-mid",
     "--wb-skin-overlay-end",
     "--wb-skin-selection-ink",
+    "--wb-skin-action-ink",
   ];
 
   const previous = window[STATE_KEY];
@@ -79,6 +80,7 @@
       "--wb-skin-overlay-mid": tone === "dark" ? "rgba(7, 20, 33, 0.18)" : "rgba(247, 250, 251, 0.16)",
       "--wb-skin-overlay-end": "rgba(0, 0, 0, 0)",
       "--wb-skin-selection-ink": tone === "dark" ? "#f1f7fa" : "#172238",
+      "--wb-skin-action-ink": tone === "dark" ? "#071421" : "#ffffff",
     };
     for (const [name, value] of Object.entries(variables)) {
       root.style.setProperty(name, value);
