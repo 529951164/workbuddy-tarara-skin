@@ -59,7 +59,7 @@ export function createPreviewEnvironment({
   if (!Number.isInteger(port) || port < 1024 || port > 65535) {
     throw new Error(`Invalid preview port: ${port}`);
   }
-  return {
+  const environment = {
     ...baseEnv,
     WORKBUDDY_APP_NAME: "WorkBuddy Skin Preview",
     WORKBUDDY_CONFIG_DIR: configDir,
@@ -69,6 +69,10 @@ export function createPreviewEnvironment({
     WORKBUDDY_REMOTE_DEBUGGING_PORT: String(port),
     WORKBUDDY_USER_DATA_DIR: path.join(configDir, "app"),
   };
+  // Coding agents launched inside Electron apps may inherit this flag. Leaving
+  // it set makes WorkBuddy.exe run as Node and reject Electron CDP arguments.
+  delete environment.ELECTRON_RUN_AS_NODE;
+  return environment;
 }
 
 export async function findAvailablePort() {

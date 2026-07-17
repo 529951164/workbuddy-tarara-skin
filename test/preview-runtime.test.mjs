@@ -14,12 +14,13 @@ import {
 test("constructs a fully isolated WorkBuddy environment", () => {
   const configDir = path.join(os.tmpdir(), "workbuddy-skin-env-test");
   const environment = createPreviewEnvironment({
-    baseEnv: { PATH: "/usr/bin" },
+    baseEnv: { ELECTRON_RUN_AS_NODE: "1", PATH: "/usr/bin" },
     configDir,
     port: 19447,
   });
 
   assert.equal(environment.PATH, "/usr/bin");
+  assert.equal(environment.ELECTRON_RUN_AS_NODE, undefined);
   assert.equal(environment.WORKBUDDY_CONFIG_DIR, configDir);
   assert.equal(environment.WORKBUDDY_USER_DATA_DIR, path.join(configDir, "app"));
   assert.equal(environment.WORKBUDDY_INSTANCE_NUMBER, "skin-preview");
