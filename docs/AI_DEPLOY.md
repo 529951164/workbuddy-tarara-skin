@@ -39,7 +39,7 @@ pgrep -f '^/Applications/WorkBuddy.app/Contents/MacOS/Electron$' || true
 npm run verify
 ```
 
-The verification must finish with 10 passing tests and a successful payload
+The verification must finish with 11 passing tests and a successful payload
 self-check. If Node.js is older than 22, report the missing prerequisite; do
 not install an untrusted runtime automatically.
 
@@ -85,7 +85,7 @@ From PowerShell on Windows 10/11:
 ```powershell
 npm run verify
 npm run windows:install -- -Theme auto
-%LOCALAPPDATA%\TararaWorkBuddySkin\start-preview.cmd
+& "$env:LOCALAPPDATA\TararaWorkBuddySkin\start-preview.cmd"
 npm run preview:status
 npm run windows:restore
 ```
