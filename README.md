@@ -30,6 +30,24 @@ WorkBuddy 原生界面，不是拼接的静态 UI 效果图。
 当前仓库首先提供安全、可复现的真实 WorkBuddy 预览。隔离预览不会读取正常
 WorkBuddy 的账号、历史记录或配置，适合继续开发主题和验证新版本兼容性。
 
+## AI 开箱验收
+
+其他 AI 拿到仓库后，按下面顺序执行即可完成本机验收：
+
+```text
+1. 阅读 AGENTS.md、README.md 和 docs/AI_DEPLOY.md。
+2. 执行 git status --short 和 node --version，识别操作系统。
+3. 运行 npm run verify。
+4. macOS 执行 npm run preview:start；Windows 执行
+   npm run windows:install -- -Theme auto，然后启动生成的 start-preview.cmd。
+5. 执行 npm run preview:status，确认隔离应用、CDP 和注入器状态，并检查截图。
+6. 完成后执行 npm run preview:stop；Windows 也可执行 npm run windows:restore。
+```
+
+AI 必须报告实际执行的命令、系统和 WorkBuddy 版本、截图绝对路径、正常
+WorkBuddy 是否保持运行，以及任何尚未完成的实机验收项。不得只凭构建或单元
+测试宣称部署成功。
+
 ## 交给 AI
 
 让本机 AI 打开本仓库后先读取 [`AGENTS.md`](AGENTS.md) 和
