@@ -53,6 +53,9 @@
     artUrl: URL.createObjectURL(binaryFromDataUrl(theme.artDataUrl)),
     logoUrl: theme.logoDataUrl ? URL.createObjectURL(binaryFromDataUrl(theme.logoDataUrl)) : "",
     avatarUrl: theme.avatarDataUrl ? URL.createObjectURL(binaryFromDataUrl(theme.avatarDataUrl)) : "",
+    brandAvatarUrl: theme.brandAvatarDataUrl
+      ? URL.createObjectURL(binaryFromDataUrl(theme.brandAvatarDataUrl))
+      : (theme.avatarDataUrl ? URL.createObjectURL(binaryFromDataUrl(theme.avatarDataUrl)) : ""),
   }]));
   const originalContent = new Map();
   let scheduled = null;
@@ -117,9 +120,9 @@
       brand = document.createElement("div");
       brand.id = BRAND_ID;
       brand.setAttribute("aria-label", "Tarara");
-      if (resources.avatarUrl) {
+      if (resources.brandAvatarUrl) {
         brandImage = document.createElement("img");
-        brandImage.src = resources.avatarUrl;
+        brandImage.src = resources.brandAvatarUrl;
         brandImage.alt = "Tarara";
         brand.appendChild(brandImage);
       }
@@ -130,8 +133,8 @@
     }
     if (brand) {
       brandImage ||= brand.querySelector("img");
-      if (brandImage && resources.avatarUrl && brandImage.src !== resources.avatarUrl) {
-        brandImage.src = resources.avatarUrl;
+      if (brandImage && resources.brandAvatarUrl && brandImage.src !== resources.brandAvatarUrl) {
+        brandImage.src = resources.brandAvatarUrl;
       }
     }
 
@@ -243,6 +246,7 @@
       URL.revokeObjectURL(resources.artUrl);
       if (resources.logoUrl) URL.revokeObjectURL(resources.logoUrl);
       if (resources.avatarUrl) URL.revokeObjectURL(resources.avatarUrl);
+      if (resources.brandAvatarUrl) URL.revokeObjectURL(resources.brandAvatarUrl);
     }
     if (window[STATE_KEY]?.dispose === dispose) delete window[STATE_KEY];
   };

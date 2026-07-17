@@ -32,11 +32,13 @@ async function readThemeBundleEntry(root, themeId) {
   const imagePath = path.join(themeDir, manifest.image);
   const logoPath = manifest.logo ? path.join(themeDir, manifest.logo) : null;
   const avatarPath = manifest.avatar ? path.join(themeDir, manifest.avatar) : null;
+  const brandAvatarPath = manifest.brandAvatar ? path.join(themeDir, manifest.brandAvatar) : null;
   const previewPath = path.join(themeDir, manifest.preview);
-  const [image, logo, avatar] = await Promise.all([
+  const [image, logo, avatar, brandAvatar] = await Promise.all([
     fs.readFile(imagePath),
     logoPath ? fs.readFile(logoPath) : null,
     avatarPath ? fs.readFile(avatarPath) : null,
+    brandAvatarPath ? fs.readFile(brandAvatarPath) : null,
     fs.access(previewPath),
   ]);
   return {
@@ -44,6 +46,7 @@ async function readThemeBundleEntry(root, themeId) {
     artDataUrl: imageDataUri(image, imagePath),
     logoDataUrl: logo && logoPath ? imageDataUri(logo, logoPath) : "",
     avatarDataUrl: avatar && avatarPath ? imageDataUri(avatar, avatarPath) : "",
+    brandAvatarDataUrl: brandAvatar && brandAvatarPath ? imageDataUri(brandAvatar, brandAvatarPath) : "",
   };
 }
 

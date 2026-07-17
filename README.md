@@ -47,6 +47,7 @@ npm run preview:stop
 background.webp
 logo-lockup.png
 avatar.png
+brand-avatar.png
 preview.jpg
 theme.json
 ```
