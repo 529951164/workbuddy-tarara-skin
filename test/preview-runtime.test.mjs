@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 
 import {
+  commandMatchesExecutable,
   createPreviewEnvironment,
   findAvailablePort,
   isExpectedProcess,
@@ -32,7 +33,10 @@ test("allocates an available loopback port", async () => {
   assert.ok(port >= 1024 && port <= 65535);
 });
 
-test("rejects the current process when its recorded identity does not match", async () => {
+test("matches Windows node.exe commands and rejects mismatched processes", async () => {
+  const node = "C:\\Program Files\\nodejs\\node.exe";
+  assert.equal(commandMatchesExecutable(`"${node}" "C:\\skin\\injector.mjs"`, node, "win32"), true);
+  assert.equal(commandMatchesExecutable(`"${node}.bak" "C:\\skin\\injector.mjs"`, node, "win32"), false);
   assert.equal(await isExpectedProcess(process.pid, {
     kind: "workbuddy",
     executable: "/Applications/WorkBuddy.app/Contents/MacOS/Electron",

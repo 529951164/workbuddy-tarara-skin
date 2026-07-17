@@ -119,6 +119,20 @@ async function processCommand(pid) {
   }
 }
 
+export function commandMatchesExecutable(command, executable, platform = process.platform) {
+  const normalizedCommand = command.trimStart();
+  const normalizedExecutable = path.resolve(executable);
+  if (platform === "win32") {
+    const lowerCommand = normalizedCommand.toLowerCase();
+    const lowerExecutable = normalizedExecutable.toLowerCase();
+    return lowerCommand === lowerExecutable
+      || lowerCommand.startsWith(`${lowerExecutable} `)
+      || lowerCommand.startsWith(`"${lowerExecutable}" `);
+  }
+  return normalizedCommand === normalizedExecutable
+    || normalizedCommand.startsWith(`${normalizedExecutable} `);
+}
+
 export async function isExpectedProcess(pid, expected) {
   const command = await processCommand(pid);
   if (!command) return false;
@@ -132,7 +146,7 @@ export async function isExpectedProcess(pid, expected) {
   }
   if (expected.kind === "injector") {
     const normalized = path.resolve(expected.script);
-    return command.includes(normalized) && /(^|\s)node(?:\s|$)|\/node(?:\s|$)/.test(command);
+    return command.includes(normalized) && commandMatchesExecutable(command, process.execPath);
   }
   return false;
 }
