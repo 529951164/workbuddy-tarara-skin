@@ -24,8 +24,7 @@ WorkBuddy 原生界面，不是拼接的静态 UI 效果图。
 | 塔拉拉深色主题 | 已完成 |
 | 跟随 WorkBuddy 外观自动切换 | 已完成 |
 | macOS 隔离预览 | 已验证 |
-| Windows 10/11 隔离预览、安装与恢复脚本 | 已实现，需在 Windows WorkBuddy 实机验收 |
-| 日常 WorkBuddy 一键安装包 | 规划中 |
+| Windows 10/11 隔离预览 | 已实现，需在 Windows WorkBuddy 实机验收 |
 
 当前仓库首先提供安全、可复现的真实 WorkBuddy 预览。隔离预览不会读取正常
 WorkBuddy 的账号、历史记录或配置，适合继续开发主题和验证新版本兼容性。
@@ -38,10 +37,10 @@ WorkBuddy 的账号、历史记录或配置，适合继续开发主题和验证�
 1. 阅读 AGENTS.md、README.md 和 docs/AI_DEPLOY.md。
 2. 执行 git status --short 和 node --version，识别操作系统。
 3. 运行 npm run verify。
-4. macOS 执行 npm run preview:start；Windows 执行
-   npm run windows:install -- -Theme auto，然后启动生成的 start-preview.cmd。
+4. macOS 或 Windows 都直接执行 npm run preview:start；需要固定主题时执行
+   npm run preview:light 或 npm run preview:dark。
 5. 执行 npm run preview:status，确认隔离应用、CDP 和注入器状态，并检查截图。
-6. 完成后执行 npm run preview:stop；Windows 也可执行 npm run windows:restore。
+6. 完成后执行 npm run preview:stop。
 ```
 
 AI 必须报告实际执行的命令、系统和 WorkBuddy 版本、截图绝对路径、正常
@@ -133,19 +132,22 @@ WorkBuddy 专用样式位于 `src/workbuddy-theme.css`，DOM 注入与自动主�
 CDP 本身能力较高且没有同用户认证。预览期间只运行可信本机软件，完成后执行
 `npm run preview:stop`。
 
-## Windows 路线
+## Windows 快速开始
 
 Windows 预览使用 WorkBuddy 独立配置目录和 loopback CDP，不修改 `WorkBuddy.exe`、
-`app.asar` 或正常配置。先安装依赖并执行：
+`app.asar` 或正常配置。AI 在仓库根目录直接执行：
 
 ```powershell
-npm run windows:install -- -Theme auto
-%LOCALAPPDATA%\TararaWorkBuddySkin\start-preview.cmd
+npm run preview:start
 ```
 
-恢复时执行 `%LOCALAPPDATA%\TararaWorkBuddySkin\restore.cmd`，或运行
-`npm run windows:restore`。Windows 10/11 的真实安装路径、截图和恢复流程仍需在
-目标 WorkBuddy 版本上验收后才能作为正式发布包。
+需要停止时执行：
+
+```powershell
+npm run preview:stop
+```
+
+预览使用独立配置目录；不需要安装包，也不需要修改 WorkBuddy 安装目录。
 
 ## 许可与品牌
 
