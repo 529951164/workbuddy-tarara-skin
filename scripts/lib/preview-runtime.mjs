@@ -125,7 +125,9 @@ async function processCommand(pid) {
 
 export function commandMatchesExecutable(command, executable, platform = process.platform) {
   const normalizedCommand = command.trimStart();
-  const normalizedExecutable = path.resolve(executable);
+  const normalizedExecutable = platform === "win32"
+    ? path.win32.resolve(executable)
+    : path.resolve(executable);
   if (platform === "win32") {
     const lowerCommand = normalizedCommand.toLowerCase();
     const lowerExecutable = normalizedExecutable.toLowerCase();

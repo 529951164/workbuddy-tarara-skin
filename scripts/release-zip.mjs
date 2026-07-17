@@ -9,9 +9,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDir = path.join(root, "dist");
 const stagingDir = path.join(outputDir, "workbuddy-tarara-skin");
 const archivePath = path.join(outputDir, "workbuddy-tarara-skin.zip");
-const entries = [
+const releasePaths = [
   "AGENTS.md", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "package.json",
-  "docs", "scripts", "src", "themes", "test", "dist/workbuddy-renderer-inject.js",
+  "docs", "scripts", "src", "themes", "test",
+];
+const { stdout: trackedOutput } = await execFileAsync(
+  "git",
+  ["ls-files", "-z", "--", ...releasePaths],
+  { cwd: root },
+);
+const entries = [
+  ...trackedOutput.split("\0").filter(Boolean),
+  "dist/workbuddy-renderer-inject.js",
 ];
 
 await fs.rm(stagingDir, { recursive: true, force: true });
@@ -21,7 +30,7 @@ for (const entry of entries) {
   const source = path.join(root, entry);
   const destination = path.join(stagingDir, entry);
   await fs.mkdir(path.dirname(destination), { recursive: true });
-  await fs.cp(source, destination, { recursive: true });
+  await fs.copyFile(source, destination);
 }
 
 if (process.platform === "win32") {
