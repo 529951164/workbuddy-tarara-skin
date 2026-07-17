@@ -65,10 +65,12 @@
 
   const detectShell = () => {
     const body = document.body;
-    const kind = body?.getAttribute("data-vscode-theme-kind") || "";
-    const name = body?.getAttribute("data-vscode-theme-name") || "";
-    const classes = `${root.className} ${body?.className || ""}`;
-    if (/dark|night/i.test(`${kind} ${name} ${classes}`)) return "dark";
+    const bodyAttrs = body
+      ? Array.from(body.attributes, (attribute) => `${attribute.name}=${attribute.value}`).join(" ")
+      : "";
+    const workbuddyRootClasses = String(root.className || "").replace(/workbuddy-dream-skin/g, "");
+    const classes = `${workbuddyRootClasses} ${body?.className || ""}`;
+    if (/dark|night/i.test(`${bodyAttrs} ${classes}`)) return "dark";
     return "light";
   };
 
@@ -208,14 +210,12 @@
   const observer = new MutationObserver(scheduleEnsure);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
     childList: true,
     subtree: true,
   });
   if (document.body) {
     observer.observe(document.body, {
       attributes: true,
-      attributeFilter: ["class", "data-vscode-theme-kind", "data-vscode-theme-name"],
     });
   }
 

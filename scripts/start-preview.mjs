@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { buildPayload } from "./build.mjs";
 import {
-  WORKBUDDY_EXECUTABLE,
+  getWorkbuddyExecutable,
   createPreviewEnvironment,
   findAvailablePort,
   getPreviewStatus,
@@ -67,7 +67,8 @@ async function stopRecordedPreview(state) {
 }
 
 async function main() {
-  await fs.access(WORKBUDDY_EXECUTABLE);
+  const workbuddyExecutable = getWorkbuddyExecutable();
+  await fs.access(workbuddyExecutable);
   const themeId = parseThemeId();
   const paths = runtimePaths(root);
   await fs.mkdir(paths.runtimeDir, { recursive: true });
@@ -96,7 +97,7 @@ async function main() {
 
   const appLog = fsSync.openSync(paths.appLog, "a");
   const injectorLog = fsSync.openSync(paths.injectorLog, "a");
-  const app = spawn(WORKBUDDY_EXECUTABLE, ["--remote-debugging-address=127.0.0.1"], {
+  const app = spawn(workbuddyExecutable, ["--remote-debugging-address=127.0.0.1", `--remote-debugging-port=${port}`], {
     detached: true,
     env: environment,
     stdio: ["ignore", appLog, appLog],
@@ -129,7 +130,7 @@ async function main() {
     themeMode: themeId,
     themeId,
     workbuddyArgument: "--remote-debugging-address=127.0.0.1",
-    workbuddyExecutable: WORKBUDDY_EXECUTABLE,
+    workbuddyExecutable,
   };
   await writeJsonAtomic(paths.stateFile, state);
 
@@ -149,7 +150,7 @@ async function main() {
       terminateExpectedProcess(injector.pid, { kind: "injector", script: injectorScript }, { group: true }),
       terminateExpectedProcess(app.pid, {
         kind: "workbuddy",
-        executable: WORKBUDDY_EXECUTABLE,
+        executable: workbuddyExecutable,
         requiredArgument: "--remote-debugging-address=127.0.0.1",
       }, { group: true }),
     ]);

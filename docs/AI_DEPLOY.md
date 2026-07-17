@@ -25,8 +25,7 @@ Do not stage, delete, or publish unrelated untracked files.
 ## 2. Detect the Platform
 
 - macOS: continue with the isolated preview workflow below.
-- Windows: stop at the Windows status section. The Windows installer is not yet
-  implemented.
+- Windows: use the isolated PowerShell installer and restore workflow below.
 - Other systems: report unsupported without modifying WorkBuddy.
 
 ## 3. macOS Preflight
@@ -79,19 +78,24 @@ npm run preview:status
 The stop command may terminate only the recorded isolated app and injector
 whose identities still match. It must not terminate the normal WorkBuddy.
 
-## Windows Status
+## Windows Workflow
 
-Do not deploy this repository to daily WorkBuddy on Windows yet. Specifically,
-do not:
+From PowerShell on Windows 10/11:
 
-- edit or replace `WorkBuddy.exe`, `app.asar`, or installation files;
-- invent a PowerShell translation without process and port identity checks;
-- reuse a normal profile before a tested restore path exists;
-- report success based only on a built JavaScript payload.
+```powershell
+npm run verify
+npm run windows:install -- -Theme auto
+%LOCALAPPDATA%\TararaWorkBuddySkin\start-preview.cmd
+npm run preview:status
+npm run windows:restore
+```
 
-Report that Windows is the highest-priority next milestone and request a real
-Windows WorkBuddy environment for installation discovery, launch, restore, and
-screenshot acceptance testing.
+The installer discovers the WorkBuddy executable from standard per-user or
+machine locations, uses an isolated `%LOCALAPPDATA%\TararaWorkBuddySkin` profile,
+and validates the recorded executable, injector, and loopback CDP port before
+stopping anything. It never edits `WorkBuddy.exe`, `app.asar`, installation
+files, or the normal WorkBuddy profile. A real Windows screenshot and restore
+run are still required before claiming a release is fully verified.
 
 ## Final Report
 

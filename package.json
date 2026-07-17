@@ -12,6 +12,8 @@
     "preview:dark": "node scripts/start-preview.mjs --theme taptap-maker-pixel",
     "preview:status": "node scripts/status-preview.mjs",
     "preview:stop": "node scripts/stop-preview.mjs",
+    "windows:install": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/install-windows.ps1",
+    "windows:restore": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/restore-windows.ps1",
     "verify": "npm run build && npm test && node scripts/injector.mjs --check-payload"
   },
   "engines": {

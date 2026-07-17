@@ -18,7 +18,7 @@ export function isWorkBuddyTarget(target) {
   try {
     const url = new URL(target.url);
     if (url.protocol !== "file:") return false;
-    return /\/WorkBuddy\.app\/Contents\/Resources\/app\.asar\/renderer\/index\.html$/i.test(
+    return /(?:\/WorkBuddy\.app\/Contents\/Resources|\/WorkBuddy(?:-[^/]+)?\/resources)\/app\.asar\/renderer\/index\.html$/i.test(
       decodeURIComponent(url.pathname),
     );
   } catch {

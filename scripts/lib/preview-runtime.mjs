@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import net from "node:net";
 import os from "node:os";
@@ -9,8 +10,33 @@ import { isCdpAlive } from "./cdp.mjs";
 
 const execFileAsync = promisify(execFile);
 
-export const WORKBUDDY_EXECUTABLE = "/Applications/WorkBuddy.app/Contents/MacOS/Electron";
-export const WORKBUDDY_BUNDLE = "/Applications/WorkBuddy.app";
+const WINDOWS_CANDIDATES = [
+  process.env.WORKBUDDY_EXECUTABLE,
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "Programs", "WorkBuddy", "WorkBuddy.exe"),
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "WorkBuddy", "WorkBuddy.exe"),
+  process.env.ProgramFiles && path.join(process.env.ProgramFiles, "WorkBuddy", "WorkBuddy.exe"),
+  process.env["ProgramFiles(x86)"] && path.join(process.env["ProgramFiles(x86)"], "WorkBuddy", "WorkBuddy.exe"),
+].filter(Boolean);
+
+export const WORKBUDDY_EXECUTABLE = process.platform === "win32"
+  ? (WINDOWS_CANDIDATES[0] || WINDOWS_CANDIDATES[1] || "WorkBuddy.exe")
+  : "/Applications/WorkBuddy.app/Contents/MacOS/Electron";
+export const WORKBUDDY_BUNDLE = process.platform === "win32"
+  ? path.dirname(WORKBUDDY_EXECUTABLE)
+  : "/Applications/WorkBuddy.app";
+
+export function getWorkbuddyExecutable() {
+  if (process.platform !== "win32") return WORKBUDDY_EXECUTABLE;
+  for (const candidate of WINDOWS_CANDIDATES) {
+    try {
+      if (candidate) {
+        fsSync.accessSync(candidate);
+        return candidate;
+      }
+    } catch {}
+  }
+  return WORKBUDDY_EXECUTABLE;
+}
 
 export function runtimePaths(root) {
   const runtimeDir = path.join(root, ".runtime");
@@ -81,6 +107,11 @@ export async function readJson(filePath) {
 async function processCommand(pid) {
   if (!Number.isInteger(pid) || pid <= 1) return "";
   try {
+    if (process.platform === "win32") {
+      const script = `(Get-CimInstance Win32_Process -Filter \"ProcessId = ${pid}\" | Select-Object -ExpandProperty CommandLine) -join \"\n\"`;
+      const { stdout } = await execFileAsync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script]);
+      return stdout.trim();
+    }
     const { stdout } = await execFileAsync("/bin/ps", ["-p", String(pid), "-o", "command="]);
     return stdout.trim();
   } catch {
@@ -92,7 +123,10 @@ export async function isExpectedProcess(pid, expected) {
   const command = await processCommand(pid);
   if (!command) return false;
   if (expected.kind === "workbuddy") {
-    const executableMatches = command === expected.executable || command.startsWith(`${expected.executable} `);
+    const executable = path.resolve(expected.executable);
+    const executableMatches = process.platform === "win32"
+      ? command.toLowerCase().includes(executable.toLowerCase())
+      : command === expected.executable || command.startsWith(`${expected.executable} `);
     const argumentMatches = !expected.requiredArgument || command.includes(expected.requiredArgument);
     return executableMatches && argumentMatches;
   }
@@ -106,7 +140,11 @@ export async function isExpectedProcess(pid, expected) {
 export async function terminateExpectedProcess(pid, expected, { group = false } = {}) {
   if (!(await isExpectedProcess(pid, expected))) return false;
   try {
-    process.kill(group ? -pid : pid, "SIGTERM");
+    if (process.platform === "win32") {
+      await execFileAsync("taskkill.exe", ["/PID", String(pid), ...(group ? ["/T"] : []), "/F"]);
+    } else {
+      process.kill(group ? -pid : pid, "SIGTERM");
+    }
     return true;
   } catch (error) {
     if (error?.code === "ESRCH") return false;

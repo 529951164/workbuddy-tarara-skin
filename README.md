@@ -24,7 +24,7 @@ WorkBuddy 原生界面，不是拼接的静态 UI 效果图。
 | 塔拉拉深色主题 | 已完成 |
 | 跟随 WorkBuddy 外观自动切换 | 已完成 |
 | macOS 隔离预览 | 已验证 |
-| Windows 10/11 安装与恢复脚本 | 开发中，最高优先级 |
+| Windows 10/11 隔离预览、安装与恢复脚本 | 已实现，需在 Windows WorkBuddy 实机验收 |
 | 日常 WorkBuddy 一键安装包 | 规划中 |
 
 当前仓库首先提供安全、可复现的真实 WorkBuddy 预览。隔离预览不会读取正常
@@ -117,10 +117,17 @@ CDP 本身能力较高且没有同用户认证。预览期间只运行可信本�
 
 ## Windows 路线
 
-Windows 是主要分发目标。计划中的 Windows 包会安装到
-`%LOCALAPPDATA%\TararaWorkBuddySkin`，使用 PowerShell 和 WorkBuddy 自带运行时，
-提供桌面/开始菜单入口、托盘切换、进程与端口校验、一键恢复，并且不要求管理员
-权限。在 Windows 实机完成安装、恢复和截图验收前，本仓库不会宣称 Windows 可用。
+Windows 预览使用 WorkBuddy 独立配置目录和 loopback CDP，不修改 `WorkBuddy.exe`、
+`app.asar` 或正常配置。先安装依赖并执行：
+
+```powershell
+npm run windows:install -- -Theme auto
+%LOCALAPPDATA%\TararaWorkBuddySkin\start-preview.cmd
+```
+
+恢复时执行 `%LOCALAPPDATA%\TararaWorkBuddySkin\restore.cmd`，或运行
+`npm run windows:restore`。Windows 10/11 的真实安装路径、截图和恢复流程仍需在
+目标 WorkBuddy 版本上验收后才能作为正式发布包。
 
 ## 许可与品牌
 
