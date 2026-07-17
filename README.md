@@ -1,70 +1,125 @@
-# WorkBuddy Dream Skin Preview
+# WorkBuddy Tarara Skin
 
-这是一个不修改 WorkBuddy 安装包的 macOS 换肤样品。它复用
-[Codex Dream Skin Forge](https://github.com/tree0519/Codex-Dream-Skin-Forge)
-的主题包机制，通过 WorkBuddy 自带的 CDP 调试开关，把 TapTap Maker 主题
-注入一个完全隔离的预览实例。
+面向 WorkBuddy 的塔拉拉浅色 / 深色主题。它保留 WorkBuddy 原生侧栏、按钮、
+输入框和交互，通过本机回环 CDP 注入主题，不修改官方应用安装包。
 
-![TapTap Maker 纸上造梦主题预览](themes/taptap-maker-paper/preview.jpg)
+> 当前版本已在 macOS WorkBuddy 5.1.7 的隔离预览实例中验证。
+> Windows 是最高优先级的下一阶段，正式安装器尚未发布。
 
-## 安全边界
+<p align="center">
+  <img src="themes/taptap-maker-paper/preview.jpg" alt="塔拉拉纸上造梦浅色主题" width="49%">
+  <img src="themes/taptap-maker-pixel/preview.jpg" alt="塔拉拉像素发布站深色主题" width="49%">
+</p>
 
-- 不修改 `/Applications/WorkBuddy.app` 或 `app.asar`。
-- 不退出、不重启、不注入当前正在工作的 WorkBuddy。
-- 预览数据写入 `~/.workbuddy-skin-preview`，不会读取 `~/.workbuddy`。
-- CDP 只绑定 `127.0.0.1`，注入器拒绝非回环 WebSocket 地址。
-- 停止时会先校验 PID 身份，不会根据模糊进程名批量结束应用。
+## 当前状态
 
-## 使用
+| 能力 | 状态 |
+| --- | --- |
+| 塔拉拉浅色主题 | 已完成 |
+| 塔拉拉深色主题 | 已完成 |
+| 跟随 WorkBuddy 外观自动切换 | 已完成 |
+| macOS 隔离预览 | 已验证 |
+| Windows 10/11 安装与恢复脚本 | 开发中，最高优先级 |
+| 日常 WorkBuddy 一键安装包 | 规划中 |
 
-需要 macOS、`/Applications/WorkBuddy.app` 和 Node.js 22 或更高版本。
+当前仓库首先提供安全、可复现的真实 WorkBuddy 预览。隔离预览不会读取正常
+WorkBuddy 的账号、历史记录或配置，适合继续开发主题和验证新版本兼容性。
+
+## 交给 AI
+
+让本机 AI 打开本仓库后先读取 [`AGENTS.md`](AGENTS.md) 和
+[`docs/AI_DEPLOY.md`](docs/AI_DEPLOY.md)。也可以直接把下面这段话交给 AI：
+
+```text
+请部署并验收这个 WorkBuddy Tarara Skin 仓库。先完整阅读 AGENTS.md 和
+docs/AI_DEPLOY.md，识别当前操作系统，再严格执行对应流程。不要修改
+WorkBuddy.app、WorkBuddy.exe、app.asar、代码签名或正常用户数据；不要把
+尚未实现的 Windows 支持临时拼成危险脚本。完成后报告实际执行命令、验证结果、
+预览截图路径、正常 WorkBuddy 是否保持运行，以及停止/恢复方式。
+```
+
+## macOS 快速开始
+
+要求：
+
+- macOS
+- `/Applications/WorkBuddy.app`
+- Node.js 22 或更高版本
 
 ```bash
+git clone https://github.com/529951164/workbuddy-tarara-skin.git
+cd workbuddy-tarara-skin
 npm run preview:start
+```
+
+`preview:start` 默认跟随隔离 WorkBuddy 的“设置 > 外观”在浅色和深色主题间切换。
+也可以强制预览某一主题：
+
+```bash
 npm run preview:light
 npm run preview:dark
 npm run preview:status
 npm run preview:stop
 ```
 
-`preview:start` 默认跟随 WorkBuddy “设置 > 外观”的浅色/深色选择，切换时不重启隔离实例。
-`preview:light` 和 `preview:dark` 是强制模式，用于分别检查纸上造梦和像素发布站主题；
-预览命令会构建载荷、启动名为 `WorkBuddy Skin Preview` 的隔离实例，
-等待真实 WorkBuddy 页面完成注入，并把验证截图写入：
+截图会写入：
 
 ```text
 .runtime/workbuddy-skin-preview.png
 ```
 
-隔离实例首次启动时没有正常 WorkBuddy 的登录态和历史数据，这是预期行为。
-
-## 修改主题
-
-两个主题包分别位于 `themes/taptap-maker-paper/` 和
-`themes/taptap-maker-pixel/`：
-
-```text
-background.webp
-logo-lockup.png
-avatar.png
-brand-avatar.png
-preview.jpg
-theme.json
-```
-
-WorkBuddy 的专用布局和语义变量位于 `src/workbuddy-theme.css`，运行逻辑位于
-`src/workbuddy-inject.js`。修改后重新执行对应的主题预览命令。
+首次启动的隔离实例没有正常 WorkBuddy 的登录态和历史数据，这是预期行为。
 
 ## 验证
+
+完成一批修改后集中运行：
 
 ```bash
 npm run verify
 ```
 
-这会集中执行构建、单元测试和注入载荷自检，不会启动或停止 WorkBuddy。
+该命令会构建自动主题载荷、运行测试并检查自包含注入脚本，不会启动或停止正常
+WorkBuddy。
 
-## 来源与权利
+## 主题结构
 
-软件代码沿用上游 MIT 许可，详见 `LICENSE` 和
-`THIRD_PARTY_NOTICES.md`。上游主题图片可能包含第三方人物或角色形象；仓库
-中的许可不自动授予图片商业分发权。
+```text
+themes/
+├── taptap-maker-paper/
+│   ├── background.webp
+│   ├── avatar.png
+│   ├── brand-avatar.png
+│   ├── preview.jpg
+│   └── theme.json
+└── taptap-maker-pixel/
+    └── ...
+```
+
+WorkBuddy 专用样式位于 `src/workbuddy-theme.css`，DOM 注入与自动主题切换位于
+`src/workbuddy-inject.js`。构建器会把两套主题资源编码成一个自包含载荷。
+
+## 安全边界
+
+- 不修改 WorkBuddy 官方应用、`app.asar` 或代码签名。
+- 不退出、不重启、不注入当前正在工作的正常 WorkBuddy。
+- 预览数据位于 `~/.workbuddy-skin-preview`，不会读取 `~/.workbuddy`。
+- CDP 只绑定 `127.0.0.1`，并拒绝非回环 WebSocket 地址。
+- 停止进程前校验 PID、可执行文件和命令行身份。
+- 不使用整张 UI 截图覆盖原生界面。
+
+CDP 本身能力较高且没有同用户认证。预览期间只运行可信本机软件，完成后执行
+`npm run preview:stop`。
+
+## Windows 路线
+
+Windows 是主要分发目标。计划中的 Windows 包会安装到
+`%LOCALAPPDATA%\TararaWorkBuddySkin`，使用 PowerShell 和 WorkBuddy 自带运行时，
+提供桌面/开始菜单入口、托盘切换、进程与端口校验、一键恢复，并且不要求管理员
+权限。在 Windows 实机完成安装、恢复和截图验收前，本仓库不会宣称 Windows 可用。
+
+## 许可与品牌
+
+软件代码使用 [`LICENSE`](LICENSE) 中的 MIT License。塔拉拉、TapTap、WorkBuddy
+及相关名称、角色、图片和品牌资产不因 MIT 软件许可而获得额外授权，详见
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。本项目不是腾讯或 WorkBuddy
+官方产品。

@@ -1,9 +1,9 @@
 {
-  "name": "workbuddy-dream-skin-preview",
+  "name": "workbuddy-tarara-skin",
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "An isolated WorkBuddy CDP skin preview using a Codex Dream Skin Forge theme.",
+  "description": "Tarara light and dark themes for an isolated WorkBuddy CDP preview.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",

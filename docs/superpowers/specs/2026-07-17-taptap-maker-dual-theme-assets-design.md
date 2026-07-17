@@ -8,8 +8,9 @@ skin engine:
 - `taptap-maker-paper`: a light paper-prototyping studio.
 - `taptap-maker-pixel`: a dark pixel launch station.
 
-Both themes use TapTap Maker branding and the Tarara mascot. They must remain
-usable skins for the real WorkBuddy interface rather than flattened mockups.
+Both themes use Tarara branding, the TapTap Maker palette, and the Tarara
+mascot. They must remain usable skins for the real WorkBuddy interface rather
+than flattened mockups.
 
 ## Rendering Boundary
 
@@ -25,12 +26,7 @@ brand text, fake Chinese copy, or a simulated application window.
 
 | Asset | Source | Runtime role |
 | --- | --- | --- |
-| `references/taptap-maker/taptap-logo.png` | User-supplied official reference | Exact logo source; never redrawn by image generation |
 | `references/taptap-maker/tarara-reference.png` | User-supplied mascot reference | Identity and future avatar reference |
-| `references/taptap-maker/brand-site.png` | User-supplied website reference | Palette and visual-language reference only |
-
-The logo is overlaid by code if the final UI needs it. It is not baked into
-the theme background.
 
 ## Runtime Theme Pack
 
@@ -105,7 +101,7 @@ so prompts describe Tarara's locked identity explicitly. Generated character
 identity is reviewed against the source reference before any runtime integration.
 
 If identity is not acceptable, the asset stays a concept and is not promoted.
-Logo fidelity is independent because the model never renders the logo.
+Brand text is rendered by code; the model never renders a logo or wordmark.
 
 ## Acceptance Criteria
 
@@ -116,4 +112,3 @@ Logo fidelity is independent because the model never renders the logo.
 - Cropping from 16:10 to wider desktop ratios does not remove Tarara's face.
 - Light and dark themes share character identity and TapTap cyan accents while
   remaining visually distinct.
-

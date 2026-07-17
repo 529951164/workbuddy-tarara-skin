@@ -39,9 +39,8 @@ test("keeps both TapTap Maker manifests and their editable assets available", as
   for (const themeId of ["taptap-maker-paper", "taptap-maker-pixel"]) {
     const themeDir = path.join(root, "themes", themeId);
     const manifest = JSON.parse(await fs.readFile(path.join(themeDir, "theme.json"), "utf8"));
-    const [preview, logo, avatar, brandAvatar] = await Promise.all([
+    const [preview, avatar, brandAvatar] = await Promise.all([
       fs.stat(path.join(themeDir, manifest.preview)),
-      fs.stat(path.join(themeDir, manifest.logo)),
       fs.stat(path.join(themeDir, manifest.avatar)),
       fs.stat(path.join(themeDir, manifest.brandAvatar)),
     ]);
@@ -50,7 +49,6 @@ test("keeps both TapTap Maker manifests and their editable assets available", as
     assert.equal(manifest.id, themeId);
     assert.equal(manifest.image, "background.webp");
     assert.ok(preview.size > 10_000);
-    assert.ok(logo.size > 10_000);
     assert.ok(avatar.size > 10_000);
     assert.ok(brandAvatar.size > 10_000);
   }

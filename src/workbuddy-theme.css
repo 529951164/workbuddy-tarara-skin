@@ -1,5 +1,6 @@
 :root.workbuddy-dream-skin {
   --wb-skin-art-position: center center;
+  --wb-skin-art-size: cover;
   --wb-skin-base: #f7fafb;
   --wb-skin-accent: #00bfb5;
   --wb-skin-accent-alt: #554bbe;
@@ -64,7 +65,7 @@
     var(--workbuddy-skin-art);
   background-position: center, var(--wb-skin-art-position);
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: cover, var(--wb-skin-art-size);
 }
 
 :root.workbuddy-dream-skin .teams-container > *,

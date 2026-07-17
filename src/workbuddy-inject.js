@@ -24,6 +24,7 @@
     "--wb-skin-overlay-end",
     "--wb-skin-selection-ink",
     "--wb-skin-action-ink",
+    "--wb-skin-art-size",
   ];
 
   const previous = window[STATE_KEY];
@@ -91,6 +92,7 @@
       "--wb-skin-overlay-end": "rgba(0, 0, 0, 0)",
       "--wb-skin-selection-ink": tone === "dark" ? "#f1f7fa" : "#172238",
       "--wb-skin-action-ink": tone === "dark" ? "#071421" : "#ffffff",
+      "--wb-skin-art-size": themeConfig.presentation?.pageSize || "cover",
     };
     for (const [name, value] of Object.entries(variables)) {
       root.style.setProperty(name, value);
