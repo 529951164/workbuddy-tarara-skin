@@ -47,6 +47,12 @@ AI 必须报告实际执行的命令、系统和 WorkBuddy 版本、截图绝对
 WorkBuddy 是否保持运行，以及任何尚未完成的实机验收项。不得只凭构建或单元
 测试宣称部署成功。
 
+## 不克隆仓库的方式
+
+发布时可使用 `npm run release:zip` 生成 `dist/workbuddy-tarara-skin.zip`。
+用户 AI 下载并解压 ZIP 后，在解压目录直接执行 `npm run preview:start`，不需要
+Git，也不需要安装包。ZIP 不包含 `.git`、`.runtime` 或任何用户 WorkBuddy 数据。
+
 ## 交给 AI
 
 让本机 AI 打开本仓库后先读取 [`AGENTS.md`](AGENTS.md) 和
