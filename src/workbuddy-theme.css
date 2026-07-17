@@ -84,9 +84,24 @@
 :root.workbuddy-dream-skin [data-view-id="sidebar"],
 :root.workbuddy-dream-skin .conversation-sidebar,
 :root.workbuddy-dream-skin [data-view-id="detail-panel"] {
+  --wb-sidebar-bg: var(--wb-skin-panel) !important;
   background: var(--wb-sidebar-bg) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.08);
   backdrop-filter: blur(18px) saturate(1.08);
+}
+
+:root.workbuddy-dream-skin .conversation-list {
+  --wb-sidebar-bg: var(--wb-skin-panel) !important;
+  background: var(--wb-sidebar-bg) !important;
+}
+
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] [data-view-id="sidebar"],
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] .conversation-sidebar,
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="dark"] .conversation-list {
+  --wb-sidebar-bg: rgba(10, 29, 43, 0.90) !important;
+  background:
+    linear-gradient(180deg, rgba(14, 36, 51, 0.94), rgba(7, 20, 33, 0.92)) !important;
+  border-right: 1px solid rgba(0, 225, 211, 0.14);
 }
 
 :root.workbuddy-dream-skin .conversation-list-logo-row {
