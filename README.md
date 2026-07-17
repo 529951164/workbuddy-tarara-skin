@@ -6,9 +6,14 @@
 > 当前版本已在 macOS WorkBuddy 5.1.7 的隔离预览实例中验证。
 > Windows 是最高优先级的下一阶段，正式安装器尚未发布。
 
+## 实机预览
+
+以下截图来自真实的隔离 WorkBuddy 窗口，侧栏、欢迎区、建议卡和输入框都是
+WorkBuddy 原生界面，不是拼接的静态 UI 效果图。
+
 <p align="center">
-  <img src="themes/taptap-maker-paper/preview.jpg" alt="塔拉拉纸上造梦浅色主题" width="49%">
-  <img src="themes/taptap-maker-pixel/preview.jpg" alt="塔拉拉像素发布站深色主题" width="49%">
+  <img src="docs/previews/workbuddy-tarara-light.png" alt="塔拉拉纸上造梦浅色 WorkBuddy 实机预览" width="49%">
+  <img src="docs/previews/workbuddy-tarara-dark.png" alt="塔拉拉像素发布站深色 WorkBuddy 实机预览" width="49%">
 </p>
 
 ## 当前状态
