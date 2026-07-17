@@ -116,26 +116,22 @@
     if (logoRow && !brand) {
       brand = document.createElement("div");
       brand.id = BRAND_ID;
-      brand.setAttribute("aria-label", "TapTap 制造, TapTap Maker");
-      if (resources.logoUrl) {
+      brand.setAttribute("aria-label", "Tarara");
+      if (resources.avatarUrl) {
         brandImage = document.createElement("img");
-        brandImage.src = resources.logoUrl;
-        brandImage.alt = "TapTap 制造";
+        brandImage.src = resources.avatarUrl;
+        brandImage.alt = "Tarara";
         brand.appendChild(brandImage);
-      } else {
-        const fallback = document.createElement("strong");
-        fallback.textContent = "TapTap 制造";
-        brand.appendChild(fallback);
       }
-      const subtitle = document.createElement("span");
-      subtitle.textContent = "TAPTAP MAKER";
-      brand.appendChild(subtitle);
+      const wordmark = document.createElement("strong");
+      wordmark.textContent = "TARARA";
+      brand.appendChild(wordmark);
       logoRow.appendChild(brand);
     }
     if (brand) {
       brandImage ||= brand.querySelector("img");
-      if (brandImage && resources.logoUrl && brandImage.src !== resources.logoUrl) {
-        brandImage.src = resources.logoUrl;
+      if (brandImage && resources.avatarUrl && brandImage.src !== resources.avatarUrl) {
+        brandImage.src = resources.avatarUrl;
       }
     }
 

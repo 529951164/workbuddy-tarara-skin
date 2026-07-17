@@ -21,6 +21,8 @@ test("builds self-contained WorkBuddy payloads for auto and forced modes", async
     assert.match(payload, /workbuddy-dream-skin-style/);
     assert.match(payload, /workbuddy-maker-brand/);
     assert.match(payload, /workbuddy-skin-avatar/);
+    assert.match(payload, /TARARA/);
+    assert.doesNotMatch(payload, /TapTap 制造, TapTap Maker/);
     assert.match(payload, new RegExp(`"requestedThemeId":"${themeId}"`));
     assert.doesNotMatch(payload, /\/\*__WORKBUDDY_(CSS|THEME_BUNDLE)__\*\//);
     if (themeId === "auto") {
