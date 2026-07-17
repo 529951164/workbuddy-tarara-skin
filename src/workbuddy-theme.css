@@ -104,6 +104,19 @@
   border-right: 1px solid rgba(0, 225, 211, 0.14);
 }
 
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="light"] [data-view-id="sidebar"],
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="light"] .conversation-sidebar,
+:root.workbuddy-dream-skin[data-workbuddy-skin-shell="light"] .conversation-list {
+  --wb-sidebar-bg: rgba(255, 255, 255, 0.68) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(247, 250, 251, 0.84)),
+    var(--workbuddy-skin-art) !important;
+  background-position: center, left center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover, cover !important;
+  border-right: 1px solid rgba(23, 34, 56, 0.10);
+}
+
 :root.workbuddy-dream-skin .conversation-list-logo-row {
   display: flex;
   min-height: 94px;
